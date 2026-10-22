@@ -141,6 +141,7 @@ public final class SettingsRecord {
     public var litersPerMinute: Double
     public var waterPricePerCubicMeter: Double
     public var currencyRaw: String = AppCurrency.brl.rawValue
+    public var cycleBudget: Double = 0
 
     public init(snapshot: SettingsSnapshot = .standard) {
         let value = snapshot.clamped()
@@ -160,6 +161,7 @@ public final class SettingsRecord {
         litersPerMinute = value.litersPerMinute
         waterPricePerCubicMeter = value.waterPricePerCubicMeter
         currencyRaw = value.currency.rawValue
+        cycleBudget = value.cycleBudget
     }
 
     public var heat: HeatKind {
@@ -194,7 +196,8 @@ public final class SettingsRecord {
             includeWater: includeWater,
             litersPerMinute: litersPerMinute,
             waterPricePerCubicMeter: waterPricePerCubicMeter,
-            currency: currency
+            currency: currency,
+            cycleBudget: cycleBudget
         ).clamped()
     }
 
@@ -216,5 +219,6 @@ public final class SettingsRecord {
         litersPerMinute = value.litersPerMinute
         waterPricePerCubicMeter = value.waterPricePerCubicMeter
         currency = value.currency
+        cycleBudget = value.cycleBudget
     }
 }

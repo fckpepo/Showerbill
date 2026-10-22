@@ -17,6 +17,8 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
     public var litersPerMinute: Double
     public var waterPricePerCubicMeter: Double
     public var currency: AppCurrency
+    /// Cost to stay within for the billing cycle. Zero means the ring stays hidden.
+    public var cycleBudget: Double
 
     public init(
         billingResetDay: Int,
@@ -34,7 +36,8 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
         includeWater: Bool,
         litersPerMinute: Double,
         waterPricePerCubicMeter: Double,
-        currency: AppCurrency = .brl
+        currency: AppCurrency = .brl,
+        cycleBudget: Double = 0
     ) {
         self.billingResetDay = billingResetDay
         self.heat = heat
@@ -52,6 +55,7 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
         self.litersPerMinute = litersPerMinute
         self.waterPricePerCubicMeter = waterPricePerCubicMeter
         self.currency = currency
+        self.cycleBudget = cycleBudget
     }
 
     public static var standard: SettingsSnapshot {
@@ -117,6 +121,7 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
         copy.cubicMetersPerHour = finiteNonNegative(cubicMetersPerHour)
         copy.litersPerMinute = finiteNonNegative(litersPerMinute)
         copy.waterPricePerCubicMeter = finiteNonNegative(waterPricePerCubicMeter)
+        copy.cycleBudget = finiteNonNegative(cycleBudget)
         return copy
     }
 
@@ -131,7 +136,7 @@ extension SettingsSnapshot {
         case billingResetDay, heat, preset, wattsVerao, wattsMorno, wattsInverno
         case pricePerKWh, bottlePrice, bottleKilograms, kilogramsPerHour
         case gasPricePerCubicMeter, cubicMetersPerHour, includeWater
-        case litersPerMinute, waterPricePerCubicMeter, currency
+        case litersPerMinute, waterPricePerCubicMeter, currency, cycleBudget
     }
 
     public init(from decoder: Decoder) throws {
@@ -158,6 +163,12 @@ extension SettingsSnapshot {
         } else {
             currency = .brl
         }
+        // Missing on settings saved before the cycle target existed.
+        if let budget = try container.decodeIfPresent(Double.self, forKey: .cycleBudget), budget.isFinite {
+            cycleBudget = max(0, budget)
+        } else {
+            cycleBudget = 0
+        }
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -178,5 +189,6 @@ extension SettingsSnapshot {
         try container.encode(litersPerMinute, forKey: .litersPerMinute)
         try container.encode(waterPricePerCubicMeter, forKey: .waterPricePerCubicMeter)
         try container.encode(currency.rawValue, forKey: .currency)
+        try container.encode(cycleBudget, forKey: .cycleBudget)
     }
 }

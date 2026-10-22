@@ -5411,6 +5411,222 @@
         "fr": { "stringUnit": { "state": "translated", "value": "Température par défaut" } }
       }
     },
+    "timer.average": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Média: %@" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Average: %@" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Media: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "平均：%@" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "平均：%@" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Schnitt: %@" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Moyenne : %@" } }
+      }
+    },
+    "timer.started": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Início %@" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Started %@" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Inicio %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "开始于 %@" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "開始 %@" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Beginn %@" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Début %@" } }
+      }
+    },
+    "timer.target": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Meta" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Target" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Meta" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "目标" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "目標" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Ziel" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Objectif" } }
+      }
+    },
+    "timer.remaining": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Restante" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Remaining" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Restante" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "剩余" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "残り" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Rest" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Restant" } }
+      }
+    },
+    "timer.budgetPrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Defina uma meta do ciclo nos Ajustes." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Set a cycle target in Settings." } },
+        "es": { "stringUnit": { "state": "translated", "value": "Define una meta del ciclo en Ajustes." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在设置中设定本周期目标。" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "設定で周期の目標を決められます。" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Lege in den Einstellungen ein Ziel für den Zyklus fest." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Définissez un objectif de cycle dans Réglages." } }
+      }
+    },
+    "set.budget": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Meta do ciclo" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Cycle target" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Meta del ciclo" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "周期目标" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "周期の目標" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Ziel des Zyklus" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Objectif du cycle" } }
+      }
+    },
+    "set.budgetFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Custo que você quer manter neste ciclo. Zero esconde o anel." } },
+        "en": { "stringUnit": { "state": "translated", "value": "The cost you want to stay within this cycle. Zero hides the ring." } },
+        "es": { "stringUnit": { "state": "translated", "value": "El costo que quieres mantener en este ciclo. Cero oculta el anillo." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "本周期希望控制的花费。为零则不显示圆环。" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "この周期で抑えたい費用。0 にするとリングを隠します。" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Kosten, die du in diesem Zyklus einhalten willst. Null blendet den Ring aus." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Coût à tenir sur ce cycle. Zéro masque l’anneau." } }
+      }
+    },
+    "stats.showers": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Banhos" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Showers" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Duchas" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "淋浴" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "シャワー" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Duschen" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Douches" } }
+      }
+    },
+    "stats.range.cycle": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Ciclo" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Cycle" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Ciclo" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "周期" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "周期" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Zyklus" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Cycle" } }
+      }
+    },
+    "stats.range.week": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "7 dias" } },
+        "en": { "stringUnit": { "state": "translated", "value": "7 days" } },
+        "es": { "stringUnit": { "state": "translated", "value": "7 días" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "7 天" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "7日" } },
+        "de": { "stringUnit": { "state": "translated", "value": "7 Tage" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "7 jours" } }
+      }
+    },
+    "stats.range.month": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "30 dias" } },
+        "en": { "stringUnit": { "state": "translated", "value": "30 days" } },
+        "es": { "stringUnit": { "state": "translated", "value": "30 días" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "30 天" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "30日" } },
+        "de": { "stringUnit": { "state": "translated", "value": "30 Tage" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "30 jours" } }
+      }
+    },
+    "stats.dayWith": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Com banho" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Shower logged" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Con ducha" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已洗澡" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "入浴あり" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Geduscht" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Douche enregistrée" } }
+      }
+    },
+    "stats.dayWithout": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Sem banho" } },
+        "en": { "stringUnit": { "state": "translated", "value": "No shower" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Sin ducha" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未洗澡" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "入浴なし" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Nicht geduscht" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Pas de douche" } }
+      }
+    },
+    "ach.level": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Nível %d" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Level %d" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Nivel %d" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "等级 %d" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "レベル %d" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Stufe %d" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Niveau %d" } }
+      }
+    },
+    "ach.bestStreak": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Melhor sequência" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Best streak" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Mejor racha" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "最佳连续" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "最長連続" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Beste Serie" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Meilleure série" } }
+      }
+    },
+    "ach.timeSaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Tempo economizado" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Time saved" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Tiempo ahorrado" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "节省时间" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "節約した時間" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Gesparte Zeit" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Temps gagné" } }
+      }
+    },
+    "pay.lifetimeTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Vitalício" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Lifetime" } },
+        "es": { "stringUnit": { "state": "translated", "value": "De por vida" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "终身" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "買い切り" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Lebenslang" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "À vie" } }
+      }
+    },
+    "pay.lifetimeDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Pague uma vez, use para sempre" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Pay once, use forever" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Paga una vez, úsalo para siempre" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "一次付款，永久使用" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "一度の支払いで、ずっと使えます" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Einmal zahlen, für immer nutzen" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Payez une fois, utilisez pour toujours" } }
+      }
+    },
     "watch.temperature": {
       "extractionState": "manual",
       "localizations": {

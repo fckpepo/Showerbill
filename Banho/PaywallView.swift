@@ -26,11 +26,7 @@ struct PaywallView: View {
                     benefit("applewatch", L10n.watchPitch)
                 }
 
-                if let product = entitlements.product {
-                    Text(product.displayPrice)
-                        .font(.title2.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                }
+                lifetimeCard
 
                 BanhoGlassGroup(spacing: 8) {
                     VStack(spacing: 16) {
@@ -41,7 +37,7 @@ struct PaywallView: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .banhoGlassButton(prominent: true)
-                        .controlSize(.large)
+                        .controlSize(.extraLarge)
 
                         Button {
                             Task { await entitlements.restore() }
@@ -76,6 +72,40 @@ struct PaywallView: View {
         }
         .navigationTitle(L10n.paywallTitle)
         .banhoScrollToolbar()
+    }
+
+    private var lifetimeCard: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.title2)
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L10n.lifetimeTitle)
+                    .font(.headline)
+                Text(L10n.lifetimeDetail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            if let price = entitlements.product?.displayPrice {
+                Text(price)
+                    .font(.headline)
+                    .monospacedDigit()
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(alignment: .center) {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.accentColor.opacity(0.12))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(Color.accentColor, lineWidth: 1.5)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func benefit(_ symbol: String, _ text: String) -> some View {

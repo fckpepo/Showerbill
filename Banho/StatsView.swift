@@ -5,12 +5,34 @@ import BanhoKit
 struct StatsView: View {
     @Environment(ShowerController.self) private var controller
     @State private var metric: Metric = .time
+    @State private var range: RangeChoice = .cycle
 
     private enum Metric: String, CaseIterable, Identifiable {
         case time
         case cost
         var id: String { rawValue }
         var title: String { self == .time ? L10n.time : L10n.cost }
+    }
+
+    private enum RangeChoice: String, CaseIterable, Identifiable {
+        case cycle
+        case week
+        case month
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .cycle: L10n.rangeCycle
+            case .week: L10n.rangeWeek
+            case .month: L10n.rangeMonth
+            }
+        }
+        var dayCount: Int? {
+            switch self {
+            case .cycle: nil
+            case .week: 7
+            case .month: 30
+            }
+        }
     }
 
     var body: some View {
@@ -27,20 +49,34 @@ struct StatsView: View {
         let summaries = controller.summaries(now: now)
         let cycles = BillingCycle.recent(6, containing: now, resetDay: resetDay, calendar: calendar)
         let current = cycles.last ?? BillingCycle.containing(now, resetDay: resetDay, calendar: calendar)
-        let currentStats = StatsEngine.stats(showers: summaries, cycle: current)
+        let window: BillingCycle = {
+            if let days = range.dayCount {
+                return StatsEngine.trailingDays(days, now: now, calendar: calendar)
+            }
+            return current
+        }()
+        let currentStats = StatsEngine.stats(showers: summaries, cycle: window)
         let buckets = StatsEngine.dailyBuckets(
             showers: summaries,
-            cycle: current,
+            cycle: window,
             now: now,
             calendar: calendar
         )
+        let marks = WeekStreak.marks(showers: summaries, now: now, calendar: calendar)
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text(BanhoFormat.cycleSpan(current, calendar: calendar))
+                weekDots(marks)
+                Picker(L10n.stats, selection: $range) {
+                    ForEach(RangeChoice.allCases) { item in
+                        Text(item.title).tag(item)
+                    }
+                }
+                .pickerStyle(.segmented)
+                Text(range == .cycle ? BanhoFormat.cycleSpan(current, calendar: calendar) : range.title)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                averages(currentStats)
+                statStrip(currentStats)
                 Picker(L10n.time, selection: $metric) {
                     ForEach(Metric.allCases) { item in
                         Text(item.title).tag(item)
@@ -73,32 +109,81 @@ struct StatsView: View {
         }
     }
 
-    private func averages(_ stats: CycleStats) -> some View {
-        HStack(spacing: 12) {
-            statTile(L10n.averageDuration, BanhoFormat.clock(stats.averageDuration))
-            statTile(L10n.averageCost, BanhoFormat.currency(stats.averageCost, currency: controller.settings.currency))
-            statTile(L10n.thisCycle, L10n.showerCount(stats.showerCount))
+    private func weekDots(_ marks: [WeekDayMark]) -> some View {
+        HStack(spacing: 0) {
+            ForEach(marks) { mark in
+                VStack(spacing: 6) {
+                    ZStack {
+                        Circle()
+                            .fill(mark.hasShower ? Color.accentColor : Color(.tertiarySystemFill))
+                            .frame(width: 14, height: 14)
+                        if mark.isToday {
+                            Circle()
+                                .strokeBorder(Color.accentColor, lineWidth: 1.5)
+                                .frame(width: 20, height: 20)
+                        }
+                    }
+                    .frame(width: 22, height: 22)
+                    Text(mark.symbol)
+                        .font(.caption2.weight(mark.isToday ? .bold : .regular))
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(mark.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                .accessibilityValue(mark.hasShower ? L10n.dayWithShower : L10n.dayWithoutShower)
+            }
         }
+        .padding(.vertical, 4)
     }
 
-    private func statTile(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-            Text(value)
-                .font(.headline)
-                .monospacedDigit()
-                .minimumScaleFactor(0.6)
-                .lineLimit(1)
+    private func statStrip(_ stats: CycleStats) -> some View {
+        HStack(spacing: 0) {
+            stripCell("clock", L10n.averageDuration, BanhoFormat.clock(stats.averageDuration))
+            stripDivider
+            stripCell(
+                "banknote",
+                L10n.averageCost,
+                BanhoFormat.currency(stats.averageCost, currency: controller.settings.currency)
+            )
+            stripDivider
+            stripCell("drop.fill", L10n.showers, stats.showerCount.formatted(.number))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
+        .padding(.vertical, 12)
         .background(alignment: .center) {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .fill(Color(.secondarySystemBackground))
         }
+    }
+
+    private func stripCell(_ symbol: String, _ title: String, _ value: String) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: symbol)
+                .font(.body)
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+            Text(value)
+                .font(.headline)
+                .monospacedDigit()
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
+            Text(title)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 4)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var stripDivider: some View {
+        Rectangle()
+            .fill(Color.primary.opacity(0.08))
+            .frame(width: 1, height: 48)
+            .accessibilityHidden(true)
     }
 
     private func chart(_ buckets: [DayBucket]) -> some View {

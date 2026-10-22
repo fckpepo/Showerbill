@@ -68,6 +68,13 @@ public enum MoneyFormat {
 
 public enum BanhoFormat {
 
+    /// Whole minutes, abbreviated in the locale ("8 min").
+    public static func shortMinutes(_ interval: TimeInterval, locale: Locale = .current) -> String {
+        let minutes = Int((max(0, interval.isFinite ? interval : 0) / 60).rounded())
+        return Measurement(value: Double(minutes), unit: UnitDuration.minutes)
+            .formatted(.measurement(width: .abbreviated, usage: .asProvided).locale(locale))
+    }
+
     public static func clock(_ interval: TimeInterval) -> String {
         let total = max(0, Int(interval.rounded(.down)))
         let hours = total / 3600

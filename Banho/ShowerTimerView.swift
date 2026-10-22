@@ -25,6 +25,10 @@ struct ShowerTimerView: View {
         let elapsed = active.map { now.timeIntervalSince($0.startedAt) } ?? 0
         let live = active?.summary(now: now)
 
+        let average = ShowerPace.averageDuration(of: summaries)
+        let currency = controller.settings.currency
+        let budget = CycleBudget.status(spent: stats.totalCost, target: controller.settings.cycleBudget)
+
         return ScrollView {
             VStack(spacing: 28) {
                 if controller.usingMemoryStore {
@@ -35,12 +39,19 @@ struct ShowerTimerView: View {
                 }
 
                 if let active, let live {
-                    runningHeader(active: active, live: live, elapsed: elapsed)
+                    runningHeader(active: active, live: live, elapsed: elapsed, average: average)
                 } else {
                     idleHeader
                 }
 
-                cycleCard(stats: stats)
+                CycleCostHero(
+                    spent: stats.totalCost,
+                    status: budget,
+                    currency: currency,
+                    showerCount: stats.showerCount,
+                    duration: stats.totalDuration
+                )
+
                 if controller.settings.heat == .electric, active == nil {
                     PresetGlassPicker(
                         selection: controller.settings.preset,
@@ -62,74 +73,67 @@ struct ShowerTimerView: View {
     private var idleHeader: some View {
         VStack(spacing: 8) {
             Image(systemName: "drop.fill")
-                .font(.system(size: 44))
+                .font(.system(size: 36))
                 .foregroundStyle(Color.accentColor)
                 .accessibilityHidden(true)
             Text(L10n.idleTitle)
-                .font(.title2.weight(.semibold))
+                .font(.title3.weight(.semibold))
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 12)
+        .padding(.top, 4)
     }
 
-    private func runningHeader(active: ShowerRecord, live: ShowerSummary, elapsed: TimeInterval) -> some View {
-        VStack(spacing: 8) {
+    private func runningHeader(
+        active: ShowerRecord,
+        live: ShowerSummary,
+        elapsed: TimeInterval,
+        average: TimeInterval?
+    ) -> some View {
+        let currency = controller.settings.currency
+        let started = active.startedAt.formatted(date: .omitted, time: .shortened)
+        return VStack(spacing: 12) {
             Text(BanhoFormat.clock(elapsed))
-                .font(.system(size: 68, weight: .medium, design: .monospaced))
+                .font(.system(size: 72, weight: .medium, design: .monospaced))
                 .monospacedDigit()
                 .minimumScaleFactor(0.4)
                 .lineLimit(1)
                 .accessibilityLabel(L10n.time)
                 .accessibilityValue(BanhoFormat.spoken(elapsed))
-            Text(L10n.showerCost)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Text(BanhoFormat.currency(live.totalCost, currency: controller.settings.currency))
-                .font(.title.weight(.semibold))
-                .monospacedDigit()
-            Text(L10n.estimate)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            Text("\(L10n.presetTitle(active.preset)) · \(BanhoFormat.watts(active.watts))")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+
+            if let average, let progress = ShowerPace.progress(elapsed: elapsed, average: average) {
+                VStack(alignment: .leading, spacing: 6) {
+                    PaceBar(progress: progress)
+                    HStack {
+                        Text(L10n.averageCaption(BanhoFormat.shortMinutes(average)))
+                        Spacer(minLength: 8)
+                        Text(L10n.startedAt(started))
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+            } else {
+                Text(L10n.startedAt(started))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            VStack(spacing: 2) {
+                Text(L10n.showerCost)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(BanhoFormat.currency(live.totalCost, currency: currency))
+                    .font(.title2.weight(.semibold))
+                    .monospacedDigit()
+                Text(L10n.estimate)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("\(L10n.presetTitle(active.preset)) · \(BanhoFormat.watts(active.watts))")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
         .frame(maxWidth: .infinity)
-    }
-
-    private func cycleCard(stats: CycleStats) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(L10n.thisCycle)
-                .font(.headline)
-            HStack {
-                metric(L10n.time, BanhoFormat.clock(stats.totalDuration))
-                Spacer()
-                metric(L10n.cost, BanhoFormat.currency(stats.totalCost, currency: controller.settings.currency))
-            }
-            Text(L10n.showerCount(stats.showerCount))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Text(L10n.estimate)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(alignment: .center) {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Color(.secondarySystemBackground))
-        }
-    }
-
-    private func metric(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Text(value)
-                .font(.title3.weight(.semibold))
-                .monospacedDigit()
-        }
     }
 
     private func actionButton(isRunning: Bool) -> some View {
@@ -150,6 +154,107 @@ struct ShowerTimerView: View {
         .controlSize(.extraLarge)
         .tint(isRunning ? Color.red : Color.accentColor)
         .accessibilityIdentifier(isRunning ? "banho.stop" : "banho.start")
+    }
+}
+
+private struct PaceBar: View {
+    var progress: Double
+
+    var body: some View {
+        Capsule()
+            .fill(Color.primary.opacity(0.12))
+            .frame(height: 6)
+            .overlay(alignment: .leading) {
+                GeometryReader { proxy in
+                    Capsule()
+                        .fill(Color.accentColor)
+                        .frame(width: proxy.size.width * CGFloat(min(1, max(0, progress))))
+                }
+            }
+            .clipShape(Capsule())
+            .accessibilityHidden(true)
+    }
+}
+
+private struct CycleCostHero: View {
+    var spent: Double
+    var status: CycleBudgetStatus?
+    var currency: AppCurrency
+    var showerCount: Int
+    var duration: TimeInterval
+
+    var body: some View {
+        VStack(spacing: 12) {
+            if let status {
+                HStack(alignment: .center, spacing: 8) {
+                    budgetSide(L10n.remaining, BanhoFormat.currency(status.remaining, currency: currency))
+                    ring(status)
+                    budgetSide(L10n.target, BanhoFormat.currency(status.target, currency: currency))
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(L10n.thisCycle)
+                .accessibilityValue(
+                    "\(BanhoFormat.currency(status.spent, currency: currency)), \(L10n.remaining) \(BanhoFormat.currency(status.remaining, currency: currency)), \(L10n.target) \(BanhoFormat.currency(status.target, currency: currency))"
+                )
+            } else {
+                VStack(spacing: 6) {
+                    Text(L10n.thisCycle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(BanhoFormat.currency(spent, currency: currency))
+                        .font(.system(size: 44, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Text(L10n.budgetPrompt)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+            }
+            Text("\(L10n.showerCount(showerCount)) · \(BanhoFormat.clock(duration))")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+            Text(L10n.estimate)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func ring(_ status: CycleBudgetStatus) -> some View {
+        ZStack {
+            Circle()
+                .stroke(Color.primary.opacity(0.12), lineWidth: 10)
+            Circle()
+                .trim(from: 0, to: status.fraction)
+                .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            Text(BanhoFormat.currency(status.spent, currency: currency))
+                .font(.title3.weight(.semibold))
+                .monospacedDigit()
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
+                .padding(.horizontal, 12)
+        }
+        .frame(width: 132, height: 132)
+        .accessibilityHidden(true)
+    }
+
+    private func budgetSide(_ title: String, _ value: String) -> some View {
+        VStack(spacing: 4) {
+            Text(value)
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 

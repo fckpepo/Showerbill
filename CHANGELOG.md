@@ -2,6 +2,20 @@
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.4.0] - 2026-10-21
+
+### Adicionado
+
+- Na aba Banho, o cronômetro em andamento mostra o avanço até a duração média e o horário de início. O custo do banho continua abaixo.
+- Meta opcional de custo do ciclo nos Ajustes, na moeda escolhida. Com meta, a aba Banho mostra um anel com o gasto no centro, o restante e a meta nas laterais. Sem meta, só o total do ciclo.
+- Em Estatísticas, uma faixa com média, custo médio e número de banhos, os pontos da semana e o intervalo (ciclo, 7 dias ou 30 dias).
+- Em Conquistas, nível com barra de progresso, sequência atual, melhor sequência e tempo economizado em relação à média, quando dá para calcular.
+- Na compra, um cartão vitalício destacado (“Pague uma vez, use para sempre”) com o preço da App Store, a lista de recursos e o botão principal. Restaurar compras continua lá.
+
+### Alterado
+
+- No Apple Watch, um banho em andamento ganha uma barra fina até a duração média.
+
 ## [0.3.0] - 2026-10-21
 
 ### Adicionado

@@ -8,7 +8,7 @@ struct SettingsView: View {
     @FocusState private var field: Field?
 
     private enum Field: Hashable {
-        case summer, warm, winter, kWh, bottlePrice, bottleKg, kgPerHour, gasPrice, gasRate, flow, waterPrice
+        case summer, warm, winter, kWh, bottlePrice, bottleKg, kgPerHour, gasPrice, gasRate, flow, waterPrice, budget
     }
 
     var body: some View {
@@ -21,10 +21,20 @@ struct SettingsView: View {
                 .onChange(of: settings.billingResetDay) { _, _ in
                     controller.persistSettings()
                 }
+                numberField(
+                    L10n.cycleBudget,
+                    unit: settings.currency.symbol,
+                    value: $settings.cycleBudget,
+                    field: .budget,
+                    fraction: settings.currency.fractionDigits
+                )
             } header: {
                 Text(L10n.billingSection)
             } footer: {
-                Text(L10n.billingFooter)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L10n.billingFooter)
+                    Text(L10n.budgetFooter)
+                }
             }
 
             Section {

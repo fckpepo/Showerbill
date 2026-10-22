@@ -270,6 +270,89 @@ final class StatsAchievementTests: XCTestCase {
         XCTAssertEqual(decoded.pricePerKWh, snapshot.pricePerKWh, accuracy: 0.000_001)
     }
 
+    func testBudgetRemaining() {
+        XCTAssertNil(CycleBudget.status(spent: 10, target: 0))
+        XCTAssertNil(CycleBudget.status(spent: 10, target: -5))
+        let under = CycleBudget.status(spent: 30, target: 100)
+        XCTAssertEqual(under?.remaining ?? -1, 70, accuracy: 0.001)
+        XCTAssertEqual(under?.fraction ?? -1, 0.3, accuracy: 0.001)
+        XCTAssertEqual(under?.spent ?? -1, 30, accuracy: 0.001)
+        let over = CycleBudget.status(spent: 120, target: 100)
+        XCTAssertEqual(over?.remaining ?? 0, -20, accuracy: 0.001)
+        XCTAssertEqual(over?.fraction ?? 0, 1, accuracy: 0.001)
+        let negativeSpent = CycleBudget.status(spent: -4, target: 10)
+        XCTAssertEqual(negativeSpent?.spent ?? -1, 0, accuracy: 0.001)
+        XCTAssertEqual(negativeSpent?.remaining ?? 0, 10, accuracy: 0.001)
+    }
+
+    func testProgressTowardAverage() {
+        let done = shower(day: 2, minutes: 8, complete: true)
+        let open = shower(day: 3, minutes: 20, complete: false)
+        XCTAssertEqual(ShowerPace.averageDuration(of: [done, open]) ?? -1, 480, accuracy: 0.001)
+        XCTAssertNil(ShowerPace.averageDuration(of: [open]))
+        XCTAssertNil(ShowerPace.progress(elapsed: 60, average: 0))
+        XCTAssertEqual(ShowerPace.progress(elapsed: 240, average: 480) ?? -1, 0.5, accuracy: 0.001)
+        XCTAssertEqual(ShowerPace.progress(elapsed: 900, average: 480) ?? -1, 1, accuracy: 0.001)
+        XCTAssertEqual(ShowerPace.progress(elapsed: -10, average: 480) ?? -1, 0, accuracy: 0.001)
+    }
+
+    func testProgressLevel() {
+        XCTAssertEqual(ProgressLevel.level(completedShowers: 0), 1)
+        XCTAssertEqual(ProgressLevel.progress(completedShowers: 0), 0, accuracy: 0.001)
+        XCTAssertEqual(ProgressLevel.percent(completedShowers: 0), 0)
+        XCTAssertEqual(ProgressLevel.level(completedShowers: 4), 1)
+        XCTAssertEqual(ProgressLevel.progress(completedShowers: 4), 0.8, accuracy: 0.001)
+        XCTAssertEqual(ProgressLevel.percent(completedShowers: 4), 80)
+        XCTAssertEqual(ProgressLevel.level(completedShowers: 5), 2)
+        XCTAssertEqual(ProgressLevel.percent(completedShowers: 5), 0)
+        XCTAssertEqual(ProgressLevel.level(completedShowers: 7), 2)
+        XCTAssertEqual(ProgressLevel.percent(completedShowers: 7), 40)
+        XCTAssertEqual(ProgressLevel.level(completedShowers: -3), 1)
+    }
+
+    func testTimeSavedVersusUsual() {
+        let usualA = shower(day: 1, minutes: 10, complete: true)
+        let usualB = shower(day: 2, minutes: 10, complete: true)
+        let shorter = shower(day: 3, minutes: 6, complete: true)
+        let longer = shower(day: 4, minutes: 12, complete: true)
+        XCTAssertEqual(TimeSaved.versusUsual(in: [shorter], baseline: [usualA, usualB]) ?? -1, 240, accuracy: 0.001)
+        XCTAssertEqual(TimeSaved.versusUsual(in: [longer], baseline: [usualA, usualB]) ?? -1, 0, accuracy: 0.001)
+        XCTAssertNil(TimeSaved.versusUsual(in: [shorter], baseline: [usualA]))
+        XCTAssertNil(TimeSaved.versusUsual(in: [], baseline: [usualA, usualB]))
+    }
+
+    func testTrailingWindowAndWeekMarks() {
+        calendar.firstWeekday = 1
+        let now = date(2026, 3, 18, hour: 15)
+        let window = StatsEngine.trailingDays(7, now: now, calendar: calendar)
+        XCTAssertTrue(window.contains(now))
+        let six = calendar.date(byAdding: .day, value: -6, to: calendar.startOfDay(for: now))!
+        XCTAssertTrue(window.contains(six))
+        let seven = calendar.date(byAdding: .day, value: -7, to: calendar.startOfDay(for: now))!
+        XCTAssertFalse(window.contains(seven.addingTimeInterval(3_600)))
+        let todayShower = shower(on: now, minutes: 5, complete: true)
+        let earlier = calendar.date(byAdding: .day, value: -2, to: now)!
+        let earlierShower = shower(on: earlier, minutes: 5, complete: true)
+        let marks = WeekStreak.marks(showers: [todayShower, earlierShower], now: now, calendar: calendar)
+        XCTAssertEqual(marks.count, 7)
+        XCTAssertEqual(marks.filter(\.isToday).count, 1)
+        XCTAssertEqual(marks.first { calendar.isDate($0.date, inSameDayAs: now) }?.hasShower, true)
+        XCTAssertEqual(marks.first { calendar.isDate($0.date, inSameDayAs: earlier) }?.hasShower, true)
+    }
+
+    func testLegacySettingsSnapshotDefaultsBudgetToZero() throws {
+        var snapshot = SettingsSnapshot.standard
+        snapshot.cycleBudget = 40
+        let data = try JSONEncoder().encode(snapshot)
+        var object = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        object.removeValue(forKey: "cycleBudget")
+        let stripped = try JSONSerialization.data(withJSONObject: object)
+        let decoded = try JSONDecoder().decode(SettingsSnapshot.self, from: stripped)
+        XCTAssertEqual(decoded.cycleBudget, 0, accuracy: 0.001)
+        let kept = try JSONDecoder().decode(SettingsSnapshot.self, from: data)
+        XCTAssertEqual(kept.cycleBudget, 40, accuracy: 0.001)
+    }
+
     private func unlocked(_ id: String, showers: [ShowerSummary], now: Date) -> Bool {
         AchievementEngine.evaluate(showers: showers, resetDay: 1, now: now, calendar: calendar)
             .first { $0.id == id }?

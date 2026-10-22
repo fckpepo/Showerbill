@@ -83,6 +83,21 @@ private struct WatchTimerView: View {
                         .lineLimit(1)
                         .accessibilityLabel(L10n.time)
                         .accessibilityValue(BanhoFormat.spoken(elapsed))
+                    if let average = ShowerPace.averageDuration(of: summaries),
+                       let progress = ShowerPace.progress(elapsed: elapsed, average: average) {
+                        Capsule()
+                            .fill(Color.primary.opacity(0.15))
+                            .frame(height: 4)
+                            .overlay(alignment: .leading) {
+                                GeometryReader { proxy in
+                                    Capsule()
+                                        .fill(Color.accentColor)
+                                        .frame(width: proxy.size.width * CGFloat(progress))
+                                }
+                            }
+                            .clipShape(Capsule())
+                            .accessibilityLabel(L10n.averageCaption(BanhoFormat.shortMinutes(average)))
+                    }
                     Text(BanhoFormat.currency(liveCost, currency: controller.settings.currency))
                         .font(.headline)
                         .monospacedDigit()

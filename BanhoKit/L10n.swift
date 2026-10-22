@@ -10,6 +10,9 @@ public enum L10n {
     public static var time: String { t("timer.time", "Tempo") }
     public static var cost: String { t("timer.cost", "Custo") }
     public static var showerCost: String { t("timer.showerCost", "Custo deste banho") }
+    public static var remaining: String { t("timer.remaining", "Restante") }
+    public static var target: String { t("timer.target", "Meta") }
+    public static var budgetPrompt: String { t("timer.budgetPrompt", "Defina uma meta do ciclo nos Ajustes.") }
     public static var idleTitle: String { t("timer.idle", "Nenhum banho agora") }
     public static var runningTitle: String { t("timer.running", "Banho em andamento") }
     public static var electric: String { t("heat.electric", "Elétrico") }
@@ -23,12 +26,20 @@ public enum L10n {
     public static var settings: String { t("tab.settings", "Ajustes") }
     public static var averageDuration: String { t("stats.avgDuration", "Média de duração") }
     public static var averageCost: String { t("stats.avgCost", "Média de custo") }
+    public static var showers: String { t("stats.showers", "Banhos") }
+    public static var rangeCycle: String { t("stats.range.cycle", "Ciclo") }
+    public static var rangeWeek: String { t("stats.range.week", "7 dias") }
+    public static var rangeMonth: String { t("stats.range.month", "30 dias") }
+    public static var dayWithShower: String { t("stats.dayWith", "Com banho") }
+    public static var dayWithoutShower: String { t("stats.dayWithout", "Sem banho") }
     public static var history: String { t("stats.history", "Histórico de ciclos") }
     public static var emptyCycle: String { t("stats.empty", "Sem banhos neste ciclo") }
     public static var averagesNote: String { t("stats.averagesNote", "As médias usam só banhos encerrados.") }
     public static var currentCycle: String { t("stats.currentCycle", "Ciclo atual") }
     public static var ranking: String { t("ach.ranking", "Ranking do ciclo") }
     public static var currentStreak: String { t("ach.currentStreak", "Sequência atual") }
+    public static var bestStreak: String { t("ach.bestStreak", "Melhor sequência") }
+    public static var timeSaved: String { t("ach.timeSaved", "Tempo economizado") }
     public static var unlocked: String { t("ach.unlocked", "Desbloqueada") }
     public static var locked: String { t("ach.locked", "Bloqueada") }
     public static var firstShower: String { t("ach.first.title", "Primeiro banho") }
@@ -53,6 +64,8 @@ public enum L10n {
     public static var unlock: String { t("pay.unlock", "Desbloquear") }
     public static var restore: String { t("pay.restore", "Restaurar compras") }
     public static var oneTime: String { t("pay.oneTime", "Compra única. Sem assinatura.") }
+    public static var lifetimeTitle: String { t("pay.lifetimeTitle", "Vitalício") }
+    public static var lifetimeDetail: String { t("pay.lifetimeDetail", "Pague uma vez, use para sempre") }
     public static var unlockOnIPhone: String { t("pay.watch.title", "Desbloqueie no iPhone") }
     public static var watchLockedBody: String { t("pay.watch.body", "Compre o desbloqueio no app Banho do iPhone para cronometrar pelo relógio.") }
     public static var statsPitch: String { t("pay.stats", "Veja médias, gráficos e o histórico de cada ciclo.") }
@@ -69,6 +82,8 @@ public enum L10n {
     public static var billingSection: String { t("set.billing", "Ciclo de faturamento") }
     public static var billingDay: String { t("set.billingDay", "Dia do fechamento") }
     public static var billingFooter: String { t("set.billingFooter", "O ciclo recomeça neste dia do mês. Se o mês não tiver esse dia, vale o último.") }
+    public static var cycleBudget: String { t("set.budget", "Meta do ciclo") }
+    public static var budgetFooter: String { t("set.budgetFooter", "Custo que você quer manter neste ciclo. Zero esconde o anel.") }
     public static var heatSection: String { t("set.heat", "Aquecimento") }
     public static var wattsSummer: String { t("set.wattsSummer", "Potência no verão") }
     public static var wattsWarm: String { t("set.wattsWarm", "Potência morna") }
@@ -130,6 +145,18 @@ public enum L10n {
     }
     public static var stopShortcut: String { t("intent.stopTitle", "Parar banho") }
     public static var noRanking: String { t("ach.noRanking", "Encerre mais de um banho neste ciclo para comparar.") }
+
+    public static func averageCaption(_ value: String, locale: Locale = .current) -> String {
+        String(format: t("timer.average", "Média: %@", locale: locale), locale: locale, value)
+    }
+
+    public static func startedAt(_ time: String, locale: Locale = .current) -> String {
+        String(format: t("timer.started", "Início %@", locale: locale), locale: locale, time)
+    }
+
+    public static func level(_ level: Int, locale: Locale = .current) -> String {
+        String(format: t("ach.level", "Nível %d", locale: locale), locale: locale, level)
+    }
 
     public static func showerCount(_ count: Int, locale: Locale = .current) -> String {
         String(localized: "fmt.count \(count)", bundle: bundle(for: locale), locale: locale)

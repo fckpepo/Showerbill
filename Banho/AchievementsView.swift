@@ -23,13 +23,22 @@ struct AchievementsView: View {
             calendar: calendar
         )
         let streak = AchievementEngine.currentStreak(showers: summaries, now: now, calendar: calendar)
+        let best = AchievementEngine.bestStreak(showers: summaries, calendar: calendar)
+        let completedCount = summaries.filter(\.isComplete).count
+        let level = ProgressLevel.level(completedShowers: completedCount)
+        let levelProgress = ProgressLevel.progress(completedShowers: completedCount)
         let cycle = BillingCycle.containing(now, resetDay: resetDay, calendar: calendar)
         let cycleShowers = summaries.filter { cycle.contains($0.startedAt) && $0.isComplete }
+        let saved = TimeSaved.versusUsual(in: cycleShowers, baseline: summaries)
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("\(L10n.currentStreak): \(L10n.dayCount(streak))")
-                    .font(.headline)
+                levelHeader(
+                    level: level,
+                    progress: levelProgress,
+                    percent: ProgressLevel.percent(completedShowers: completedCount)
+                )
+                progressTiles(streak: streak, best: best, saved: saved)
                 ForEach(achievements) { achievement in
                     achievementRow(achievement)
                 }
@@ -50,6 +59,63 @@ struct AchievementsView: View {
             }
             .padding(20)
         }
+    }
+
+    private func levelHeader(level: Int, progress: Double, percent: Int) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(L10n.level(level))
+                    .font(.headline)
+                Spacer()
+                Text("\(percent)%")
+                    .font(.headline)
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+            ProgressView(value: progress)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(alignment: .center) {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(.secondarySystemBackground))
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func progressTiles(streak: Int, best: Int, saved: TimeInterval?) -> some View {
+        HStack(spacing: 8) {
+            progressTile("flame.fill", L10n.currentStreak, L10n.dayCount(streak))
+            progressTile("trophy.fill", L10n.bestStreak, L10n.dayCount(best))
+            if let saved {
+                progressTile("hourglass", L10n.timeSaved, BanhoFormat.shortMinutes(saved))
+            }
+        }
+    }
+
+    private func progressTile(_ symbol: String, _ title: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: symbol)
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+            Text(value)
+                .font(.headline)
+                .monospacedDigit()
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(alignment: .center) {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(.secondarySystemBackground))
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func achievementRow(_ achievement: Achievement) -> some View {
