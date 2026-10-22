@@ -1,0 +1,1080 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00F7ABA2D7606396ABA246F4 /* BanhoWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 4A71E61E8DC8D307108BF0A0 /* BanhoWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0B2844F30C0652200EA7ECD5 /* ShowerTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 194B3AADC7B3D61C3A6B0B19 /* ShowerTimerView.swift */; };
+		11AEB78B75BDEEDAAF049E6F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2BAF30497E8C413455D967BF /* Localizable.xcstrings */; };
+		141DE5EE51AA12AD6F3ADA45 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E70DA15D8FA08B8B7329B0 /* SettingsView.swift */; };
+		151B33B642BFA7AFB5B1E3BC /* Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93B410375EA4F50935B1B750 /* Records.swift */; };
+		229CF5C6ED948689D2BAACD3 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436BCF794A15C32CA80392B4 /* WatchRootView.swift */; };
+		2AB9D35EBFA3501E16B71338 /* BanhoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3194C5211E56530CDC77A47E /* BanhoKit.framework */; };
+		2BE1A3A2144306CA9EC8E452 /* BanhoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3194C5211E56530CDC77A47E /* BanhoKit.framework */; };
+		308BB8A942521321BAE4294E /* BanhoWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 69534A75CA0D81AD8CC79A5F /* BanhoWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3518C43C9261E3EBB398C3CD /* BanhoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3194C5211E56530CDC77A47E /* BanhoKit.framework */; };
+		37801B5AEAABF4F6C4F22867 /* BanhoWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F456CBDA7C929765A14C0A /* BanhoWatchApp.swift */; };
+		39DF5DEFE67FE1894B72CD3C /* LiveShower.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA50648E9ECA1CA1156995F /* LiveShower.swift */; };
+		3AD4E2293D8DAA43A6DD2458 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31F867D4510FDB24F762EB1E /* AppGroup.swift */; };
+		450390BE6DEB4298FC46A4D2 /* StatsAchievementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B137A32E41A46A727DF9BDD /* StatsAchievementTests.swift */; };
+		47C562B7DA21A5C4FA1E9D81 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA372A0AF4F6050C8E71F74 /* StatsView.swift */; };
+		47FEE50724FDF9810EA974E0 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FB5EE0668408C3CA6CF8F11 /* RootTabView.swift */; };
+		4B4CE73D89E8D2BF1F806A66 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90E0C846ACBF43F68C354D9 /* L10n.swift */; };
+		4F5037E3FA6689762DFBDB78 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABD5FF911C32315F76F886A /* AchievementsView.swift */; };
+		5EC3FF75163BE0E7DF40E01E /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185517C3E7681AE5C29F3DD8 /* PaywallView.swift */; };
+		60E8F1F38C34B5033252A330 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2BAF30497E8C413455D967BF /* Localizable.xcstrings */; };
+		633D9EAB26D233C16851DE0B /* SharedDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5266F11EC3941B1D0406F7 /* SharedDatabase.swift */; };
+		6961BCC1378C48E5677DB429 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD9942BDD9DFB8547CC8E07 /* WidgetSnapshot.swift */; };
+		6E1279A20B5562D9ABC1B04F /* ShowerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0E110A18126C0083353D70 /* ShowerController.swift */; };
+		73100EE00805D52ACBC1B766 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1DB3155F9CEC57464023DAD4 /* Assets.xcassets */; };
+		77834FDD09F8F1031EAC6088 /* BillingCycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81A06C9E5ECD4A9E1513AFEA /* BillingCycleTests.swift */; };
+		7C345998DEB0C7534E627FFF /* SettingsSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F858F99F4FBC676C675A023A /* SettingsSnapshot.swift */; };
+		7D12D19FE7DE65ADE14A8363 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1C3EE281810507876815C9F4 /* Assets.xcassets */; };
+		7F228C407CD2D0A932EF92C7 /* AchievementEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD394BEF5E362079477CB65 /* AchievementEngine.swift */; };
+		811323DBF5AA127886555ED2 /* BanhoFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7FE27768A40509790726668 /* BanhoFormat.swift */; };
+		84AB1DA4E3F24D6887BBAB09 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2BAF30497E8C413455D967BF /* Localizable.xcstrings */; };
+		8BDAA9A652FCFFEFE818D9E8 /* ShowerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DAAAFB39F6169235AE75A60 /* ShowerActivityAttributes.swift */; };
+		8C0F130569AB26AD678B26D8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2BAF30497E8C413455D967BF /* Localizable.xcstrings */; };
+		95F949F02AFE7B0410B26823 /* CycleWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66050C6546F196A866B0680 /* CycleWidget.swift */; };
+		983F52D6280FB23858A83C6B /* BillingCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586B3D4234A0322E867C99F9 /* BillingCycle.swift */; };
+		99F3D9D613F7E1EA5F3063EE /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01CEE59331101A01880033C /* AppShortcuts.swift */; };
+		A14C2593F9DEF489998A5D5E /* SyncMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2446EB044FC80EFBE6740A1C /* SyncMergeTests.swift */; };
+		B19E1FF412EBB18E0B5BB261 /* ShowerIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1A7B0171A517188B80E9E7 /* ShowerIntents.swift */; };
+		B26C4A09ECDCC75C8C62B9A0 /* ShowerLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235CEC7FAC08689702E3D801 /* ShowerLiveActivityWidget.swift */; };
+		BC0BBF5DB688343139E0CF34 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05401F43016554055B060070 /* WatchSync.swift */; };
+		C1731E84613BB3FC4A5B7892 /* EntitlementStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B268DB56CE2BD4A635FDA1EE /* EntitlementStore.swift */; };
+		CD00B261D39920C512EF432D /* BanhoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B35C62A3C6EEAD858D0F50D /* BanhoApp.swift */; };
+		CDBA1897E4E1F4A1FAD5A86B /* SyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 821A672CACD3682EBDED2438 /* SyncModels.swift */; };
+		DF10EFD000DCF485E9B0D0FF /* CostCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFA243BBC273157BF6C1CD18 /* CostCalculator.swift */; };
+		E308A5C04438E3096879B96C /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = E061E85D80B7CFD2DAC8722B /* PhoneSync.swift */; };
+		E4D674DF57DAA665ED0CC4C5 /* StatsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B385E417289A926752CB4624 /* StatsEngine.swift */; };
+		F2D45619B8F02D44A534D090 /* BanhoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3194C5211E56530CDC77A47E /* BanhoKit.framework */; };
+		FC6A2E77E61B6C3395187B44 /* CostCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A641B8EC4E94EA45FFA212 /* CostCalculatorTests.swift */; };
+		FD4C0E9D9F387B050469FD80 /* BanhoWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6079A2F5719A2EB3ABE35F1A /* BanhoWidgetsBundle.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		78A0BFF01894D43BF701634E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A25924D62E117D72CD8E5DC6;
+			remoteInfo = BanhoWidgets;
+		};
+		8205E7D0B53B6C2C853A639F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D52758894AE86B9CFECE82F4;
+			remoteInfo = BanhoWatch;
+		};
+		9C8F34D4721D2A92E8D008E7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9147769A235A10DA9AF65A48;
+			remoteInfo = BanhoKit;
+		};
+		A5508EF82291A79F62F97208 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9147769A235A10DA9AF65A48;
+			remoteInfo = BanhoKit;
+		};
+		B6D33C5645DEB39E4734B75C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9147769A235A10DA9AF65A48;
+			remoteInfo = BanhoKit;
+		};
+		ECDBE7900103011F3A6DF548 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 854C2254C401EBB32E01D9C0;
+			remoteInfo = Banho;
+		};
+		F1CE80E9BB7CE18E8AE41602 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9147769A235A10DA9AF65A48;
+			remoteInfo = BanhoKit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9BF07C4EAF9BB64B85FA3D6E /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				00F7ABA2D7606396ABA246F4 /* BanhoWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6FD60AFACD1529A565D1D3F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				308BB8A942521321BAE4294E /* BanhoWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05401F43016554055B060070 /* WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSync.swift; sourceTree = "<group>"; };
+		0BA50648E9ECA1CA1156995F /* LiveShower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveShower.swift; sourceTree = "<group>"; };
+		0FB5EE0668408C3CA6CF8F11 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		14A641B8EC4E94EA45FFA212 /* CostCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostCalculatorTests.swift; sourceTree = "<group>"; };
+		185517C3E7681AE5C29F3DD8 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		194B3AADC7B3D61C3A6B0B19 /* ShowerTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerTimerView.swift; sourceTree = "<group>"; };
+		1C3EE281810507876815C9F4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1DAAAFB39F6169235AE75A60 /* ShowerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerActivityAttributes.swift; sourceTree = "<group>"; };
+		1DB3155F9CEC57464023DAD4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1E6574ADC3F9D40B47D1631D /* Banho.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Banho.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		235CEC7FAC08689702E3D801 /* ShowerLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerLiveActivityWidget.swift; sourceTree = "<group>"; };
+		2446EB044FC80EFBE6740A1C /* SyncMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMergeTests.swift; sourceTree = "<group>"; };
+		2AA372A0AF4F6050C8E71F74 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		2BAF30497E8C413455D967BF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		3194C5211E56530CDC77A47E /* BanhoKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = BanhoKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		31F867D4510FDB24F762EB1E /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		3A3359BDC6337786CCFAC522 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3BD394BEF5E362079477CB65 /* AchievementEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementEngine.swift; sourceTree = "<group>"; };
+		436BCF794A15C32CA80392B4 /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
+		4A71E61E8DC8D307108BF0A0 /* BanhoWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BanhoWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		56F456CBDA7C929765A14C0A /* BanhoWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BanhoWatchApp.swift; sourceTree = "<group>"; };
+		586B3D4234A0322E867C99F9 /* BillingCycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingCycle.swift; sourceTree = "<group>"; };
+		5F1A7B0171A517188B80E9E7 /* ShowerIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerIntents.swift; sourceTree = "<group>"; };
+		6079A2F5719A2EB3ABE35F1A /* BanhoWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BanhoWidgetsBundle.swift; sourceTree = "<group>"; };
+		69534A75CA0D81AD8CC79A5F /* BanhoWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BanhoWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		78E70DA15D8FA08B8B7329B0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		7FD9942BDD9DFB8547CC8E07 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		81A06C9E5ECD4A9E1513AFEA /* BillingCycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingCycleTests.swift; sourceTree = "<group>"; };
+		821A672CACD3682EBDED2438 /* SyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncModels.swift; sourceTree = "<group>"; };
+		93B410375EA4F50935B1B750 /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
+		9B137A32E41A46A727DF9BDD /* StatsAchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsAchievementTests.swift; sourceTree = "<group>"; };
+		9B35C62A3C6EEAD858D0F50D /* BanhoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BanhoApp.swift; sourceTree = "<group>"; };
+		A3D12B0C8AA748D10BC32A78 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AABD5FF911C32315F76F886A /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
+		B268DB56CE2BD4A635FDA1EE /* EntitlementStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementStore.swift; sourceTree = "<group>"; };
+		B385E417289A926752CB4624 /* StatsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsEngine.swift; sourceTree = "<group>"; };
+		B6B0BCE0C1340A2DB096879E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B90E0C846ACBF43F68C354D9 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		BC5266F11EC3941B1D0406F7 /* SharedDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDatabase.swift; sourceTree = "<group>"; };
+		BFA243BBC273157BF6C1CD18 /* CostCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostCalculator.swift; sourceTree = "<group>"; };
+		C01CEE59331101A01880033C /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
+		CDDDBAB22CC2CF2434024831 /* BanhoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BanhoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D66050C6546F196A866B0680 /* CycleWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CycleWidget.swift; sourceTree = "<group>"; };
+		D85F4192552F24EE5252352F /* Banho.storekit */ = {isa = PBXFileReference; path = Banho.storekit; sourceTree = "<group>"; };
+		E061E85D80B7CFD2DAC8722B /* PhoneSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
+		EE0E110A18126C0083353D70 /* ShowerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerController.swift; sourceTree = "<group>"; };
+		F7FE27768A40509790726668 /* BanhoFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BanhoFormat.swift; sourceTree = "<group>"; };
+		F80449ADC3E2212946ADEB8A /* SPEC.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SPEC.md; sourceTree = "<group>"; };
+		F858F99F4FBC676C675A023A /* SettingsSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSnapshot.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1B05B66AF5686EE994ED284D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3518C43C9261E3EBB398C3CD /* BanhoKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		710AA933F0465B85E8F44F72 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2D45619B8F02D44A534D090 /* BanhoKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2CBFD795DFDCA461789E303 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2BE1A3A2144306CA9EC8E452 /* BanhoKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3266E31F632C8D25CACEC5E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2AB9D35EBFA3501E16B71338 /* BanhoKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		07EA564268CB1C285944EDA0 /* BanhoWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				6079A2F5719A2EB3ABE35F1A /* BanhoWidgetsBundle.swift */,
+				D66050C6546F196A866B0680 /* CycleWidget.swift */,
+				3A3359BDC6337786CCFAC522 /* Info.plist */,
+				235CEC7FAC08689702E3D801 /* ShowerLiveActivityWidget.swift */,
+			);
+			path = BanhoWidgets;
+			sourceTree = "<group>";
+		};
+		4505E2AE665AD04DA691E78D /* BanhoWatch */ = {
+			isa = PBXGroup;
+			children = (
+				1C3EE281810507876815C9F4 /* Assets.xcassets */,
+				56F456CBDA7C929765A14C0A /* BanhoWatchApp.swift */,
+				A3D12B0C8AA748D10BC32A78 /* Info.plist */,
+				436BCF794A15C32CA80392B4 /* WatchRootView.swift */,
+				05401F43016554055B060070 /* WatchSync.swift */,
+			);
+			path = BanhoWatch;
+			sourceTree = "<group>";
+		};
+		4A3E95065940AF778BA56AE6 = {
+			isa = PBXGroup;
+			children = (
+				AFADDD5D64514CEF5CBB2B26 /* Banho */,
+				E0EDEE8F84B42BA508FE2090 /* BanhoKit */,
+				6058265BAB2DBF0C2DB82549 /* BanhoTests */,
+				4505E2AE665AD04DA691E78D /* BanhoWatch */,
+				07EA564268CB1C285944EDA0 /* BanhoWidgets */,
+				9AA71DA6F61F4A2887DD7926 /* Resources */,
+				D85F4192552F24EE5252352F /* Banho.storekit */,
+				F80449ADC3E2212946ADEB8A /* SPEC.md */,
+				C7DB1A25EEFCC5F6F07E770C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6058265BAB2DBF0C2DB82549 /* BanhoTests */ = {
+			isa = PBXGroup;
+			children = (
+				81A06C9E5ECD4A9E1513AFEA /* BillingCycleTests.swift */,
+				14A641B8EC4E94EA45FFA212 /* CostCalculatorTests.swift */,
+				9B137A32E41A46A727DF9BDD /* StatsAchievementTests.swift */,
+				2446EB044FC80EFBE6740A1C /* SyncMergeTests.swift */,
+			);
+			path = BanhoTests;
+			sourceTree = "<group>";
+		};
+		9AA71DA6F61F4A2887DD7926 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2BAF30497E8C413455D967BF /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AFADDD5D64514CEF5CBB2B26 /* Banho */ = {
+			isa = PBXGroup;
+			children = (
+				AABD5FF911C32315F76F886A /* AchievementsView.swift */,
+				C01CEE59331101A01880033C /* AppShortcuts.swift */,
+				1DB3155F9CEC57464023DAD4 /* Assets.xcassets */,
+				9B35C62A3C6EEAD858D0F50D /* BanhoApp.swift */,
+				B6B0BCE0C1340A2DB096879E /* Info.plist */,
+				0BA50648E9ECA1CA1156995F /* LiveShower.swift */,
+				185517C3E7681AE5C29F3DD8 /* PaywallView.swift */,
+				E061E85D80B7CFD2DAC8722B /* PhoneSync.swift */,
+				0FB5EE0668408C3CA6CF8F11 /* RootTabView.swift */,
+				78E70DA15D8FA08B8B7329B0 /* SettingsView.swift */,
+				194B3AADC7B3D61C3A6B0B19 /* ShowerTimerView.swift */,
+				2AA372A0AF4F6050C8E71F74 /* StatsView.swift */,
+			);
+			path = Banho;
+			sourceTree = "<group>";
+		};
+		C7DB1A25EEFCC5F6F07E770C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1E6574ADC3F9D40B47D1631D /* Banho.app */,
+				3194C5211E56530CDC77A47E /* BanhoKit.framework */,
+				CDDDBAB22CC2CF2434024831 /* BanhoTests.xctest */,
+				4A71E61E8DC8D307108BF0A0 /* BanhoWatch.app */,
+				69534A75CA0D81AD8CC79A5F /* BanhoWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E0EDEE8F84B42BA508FE2090 /* BanhoKit */ = {
+			isa = PBXGroup;
+			children = (
+				3BD394BEF5E362079477CB65 /* AchievementEngine.swift */,
+				31F867D4510FDB24F762EB1E /* AppGroup.swift */,
+				F7FE27768A40509790726668 /* BanhoFormat.swift */,
+				586B3D4234A0322E867C99F9 /* BillingCycle.swift */,
+				BFA243BBC273157BF6C1CD18 /* CostCalculator.swift */,
+				B268DB56CE2BD4A635FDA1EE /* EntitlementStore.swift */,
+				B90E0C846ACBF43F68C354D9 /* L10n.swift */,
+				93B410375EA4F50935B1B750 /* Records.swift */,
+				F858F99F4FBC676C675A023A /* SettingsSnapshot.swift */,
+				BC5266F11EC3941B1D0406F7 /* SharedDatabase.swift */,
+				1DAAAFB39F6169235AE75A60 /* ShowerActivityAttributes.swift */,
+				EE0E110A18126C0083353D70 /* ShowerController.swift */,
+				5F1A7B0171A517188B80E9E7 /* ShowerIntents.swift */,
+				B385E417289A926752CB4624 /* StatsEngine.swift */,
+				821A672CACD3682EBDED2438 /* SyncModels.swift */,
+				7FD9942BDD9DFB8547CC8E07 /* WidgetSnapshot.swift */,
+			);
+			path = BanhoKit;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		703D64D20D08894789593AE4 /* BanhoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D7ECA218EBD0B5EB45C73752 /* Build configuration list for PBXNativeTarget "BanhoTests" */;
+			buildPhases = (
+				39D1FD29E7B82AF01D796144 /* Sources */,
+				FA4139D0EFA6A7FD491AB5A1 /* Resources */,
+				1B05B66AF5686EE994ED284D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B782798CBD8D03A46C3B1EC4 /* PBXTargetDependency */,
+				C122EBE1451DA7B033CC5A4D /* PBXTargetDependency */,
+			);
+			name = BanhoTests;
+			packageProductDependencies = (
+			);
+			productName = BanhoTests;
+			productReference = CDDDBAB22CC2CF2434024831 /* BanhoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		854C2254C401EBB32E01D9C0 /* Banho */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1FD92F5B2A07EC8EA1D954A9 /* Build configuration list for PBXNativeTarget "Banho" */;
+			buildPhases = (
+				34A6E48DD6EC542A6AEA03C7 /* Sources */,
+				ACA8F5B9F19354979C0EEE65 /* Resources */,
+				C2CBFD795DFDCA461789E303 /* Frameworks */,
+				E6FD60AFACD1529A565D1D3F /* Embed Foundation Extensions */,
+				9BF07C4EAF9BB64B85FA3D6E /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9F5ADD1A2C75BAE46D83F3A9 /* PBXTargetDependency */,
+				0883AD1801B18FAF3DEAE106 /* PBXTargetDependency */,
+				635D2EC418384CB1853C79E1 /* PBXTargetDependency */,
+			);
+			name = Banho;
+			packageProductDependencies = (
+			);
+			productName = Banho;
+			productReference = 1E6574ADC3F9D40B47D1631D /* Banho.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9147769A235A10DA9AF65A48 /* BanhoKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6F5EF781F2E1237701C0DCA /* Build configuration list for PBXNativeTarget "BanhoKit" */;
+			buildPhases = (
+				FE422DE7379F829A7A3E63AA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BanhoKit;
+			packageProductDependencies = (
+			);
+			productName = BanhoKit;
+			productReference = 3194C5211E56530CDC77A47E /* BanhoKit.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		A25924D62E117D72CD8E5DC6 /* BanhoWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E33446B8DA6BA11F5A79A097 /* Build configuration list for PBXNativeTarget "BanhoWidgets" */;
+			buildPhases = (
+				D0A099FAD5AF46ECC45B97A7 /* Sources */,
+				46278934F7F268790A252F38 /* Resources */,
+				F3266E31F632C8D25CACEC5E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10F32118BE89A3BB8E5982EC /* PBXTargetDependency */,
+			);
+			name = BanhoWidgets;
+			packageProductDependencies = (
+			);
+			productName = BanhoWidgets;
+			productReference = 69534A75CA0D81AD8CC79A5F /* BanhoWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D52758894AE86B9CFECE82F4 /* BanhoWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 433E558D9D16B6756C10CA18 /* Build configuration list for PBXNativeTarget "BanhoWatch" */;
+			buildPhases = (
+				D310135CFDC0E22DE95D028B /* Sources */,
+				81E7E49F42429CB4F8E0396A /* Resources */,
+				710AA933F0465B85E8F44F72 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				36E31006990F97795804A200 /* PBXTargetDependency */,
+			);
+			name = BanhoWatch;
+			packageProductDependencies = (
+			);
+			productName = BanhoWatch;
+			productReference = 4A71E61E8DC8D307108BF0A0 /* BanhoWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		810F19E7AD4D9DDDE5E2501C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					703D64D20D08894789593AE4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					854C2254C401EBB32E01D9C0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					9147769A235A10DA9AF65A48 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					A25924D62E117D72CD8E5DC6 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					D52758894AE86B9CFECE82F4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 2491D630DBD70AEB1E2B7F06 /* Build configuration list for PBXProject "Banho" */;
+			developmentRegion = "pt-BR";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"pt-BR",
+			);
+			mainGroup = 4A3E95065940AF778BA56AE6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C7DB1A25EEFCC5F6F07E770C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9147769A235A10DA9AF65A48 /* BanhoKit */,
+				854C2254C401EBB32E01D9C0 /* Banho */,
+				D52758894AE86B9CFECE82F4 /* BanhoWatch */,
+				A25924D62E117D72CD8E5DC6 /* BanhoWidgets */,
+				703D64D20D08894789593AE4 /* BanhoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		46278934F7F268790A252F38 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84AB1DA4E3F24D6887BBAB09 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		81E7E49F42429CB4F8E0396A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D12D19FE7DE65ADE14A8363 /* Assets.xcassets in Resources */,
+				8C0F130569AB26AD678B26D8 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ACA8F5B9F19354979C0EEE65 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73100EE00805D52ACBC1B766 /* Assets.xcassets in Resources */,
+				60E8F1F38C34B5033252A330 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA4139D0EFA6A7FD491AB5A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				11AEB78B75BDEEDAAF049E6F /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		34A6E48DD6EC542A6AEA03C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F5037E3FA6689762DFBDB78 /* AchievementsView.swift in Sources */,
+				99F3D9D613F7E1EA5F3063EE /* AppShortcuts.swift in Sources */,
+				CD00B261D39920C512EF432D /* BanhoApp.swift in Sources */,
+				39DF5DEFE67FE1894B72CD3C /* LiveShower.swift in Sources */,
+				5EC3FF75163BE0E7DF40E01E /* PaywallView.swift in Sources */,
+				E308A5C04438E3096879B96C /* PhoneSync.swift in Sources */,
+				47FEE50724FDF9810EA974E0 /* RootTabView.swift in Sources */,
+				141DE5EE51AA12AD6F3ADA45 /* SettingsView.swift in Sources */,
+				0B2844F30C0652200EA7ECD5 /* ShowerTimerView.swift in Sources */,
+				47C562B7DA21A5C4FA1E9D81 /* StatsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39D1FD29E7B82AF01D796144 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77834FDD09F8F1031EAC6088 /* BillingCycleTests.swift in Sources */,
+				FC6A2E77E61B6C3395187B44 /* CostCalculatorTests.swift in Sources */,
+				450390BE6DEB4298FC46A4D2 /* StatsAchievementTests.swift in Sources */,
+				A14C2593F9DEF489998A5D5E /* SyncMergeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D0A099FAD5AF46ECC45B97A7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD4C0E9D9F387B050469FD80 /* BanhoWidgetsBundle.swift in Sources */,
+				95F949F02AFE7B0410B26823 /* CycleWidget.swift in Sources */,
+				B26C4A09ECDCC75C8C62B9A0 /* ShowerLiveActivityWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D310135CFDC0E22DE95D028B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37801B5AEAABF4F6C4F22867 /* BanhoWatchApp.swift in Sources */,
+				229CF5C6ED948689D2BAACD3 /* WatchRootView.swift in Sources */,
+				BC0BBF5DB688343139E0CF34 /* WatchSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE422DE7379F829A7A3E63AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F228C407CD2D0A932EF92C7 /* AchievementEngine.swift in Sources */,
+				3AD4E2293D8DAA43A6DD2458 /* AppGroup.swift in Sources */,
+				811323DBF5AA127886555ED2 /* BanhoFormat.swift in Sources */,
+				983F52D6280FB23858A83C6B /* BillingCycle.swift in Sources */,
+				DF10EFD000DCF485E9B0D0FF /* CostCalculator.swift in Sources */,
+				C1731E84613BB3FC4A5B7892 /* EntitlementStore.swift in Sources */,
+				4B4CE73D89E8D2BF1F806A66 /* L10n.swift in Sources */,
+				151B33B642BFA7AFB5B1E3BC /* Records.swift in Sources */,
+				7C345998DEB0C7534E627FFF /* SettingsSnapshot.swift in Sources */,
+				633D9EAB26D233C16851DE0B /* SharedDatabase.swift in Sources */,
+				8BDAA9A652FCFFEFE818D9E8 /* ShowerActivityAttributes.swift in Sources */,
+				6E1279A20B5562D9ABC1B04F /* ShowerController.swift in Sources */,
+				B19E1FF412EBB18E0B5BB261 /* ShowerIntents.swift in Sources */,
+				E4D674DF57DAA665ED0CC4C5 /* StatsEngine.swift in Sources */,
+				CDBA1897E4E1F4A1FAD5A86B /* SyncModels.swift in Sources */,
+				6961BCC1378C48E5677DB429 /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0883AD1801B18FAF3DEAE106 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D52758894AE86B9CFECE82F4 /* BanhoWatch */;
+			targetProxy = 8205E7D0B53B6C2C853A639F /* PBXContainerItemProxy */;
+		};
+		10F32118BE89A3BB8E5982EC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9147769A235A10DA9AF65A48 /* BanhoKit */;
+			targetProxy = A5508EF82291A79F62F97208 /* PBXContainerItemProxy */;
+		};
+		36E31006990F97795804A200 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9147769A235A10DA9AF65A48 /* BanhoKit */;
+			targetProxy = 9C8F34D4721D2A92E8D008E7 /* PBXContainerItemProxy */;
+		};
+		635D2EC418384CB1853C79E1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A25924D62E117D72CD8E5DC6 /* BanhoWidgets */;
+			targetProxy = 78A0BFF01894D43BF701634E /* PBXContainerItemProxy */;
+		};
+		9F5ADD1A2C75BAE46D83F3A9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9147769A235A10DA9AF65A48 /* BanhoKit */;
+			targetProxy = B6D33C5645DEB39E4734B75C /* PBXContainerItemProxy */;
+		};
+		B782798CBD8D03A46C3B1EC4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 854C2254C401EBB32E01D9C0 /* Banho */;
+			targetProxy = ECDBE7900103011F3A6DF548 /* PBXContainerItemProxy */;
+		};
+		C122EBE1451DA7B033CC5A4D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9147769A235A10DA9AF65A48 /* BanhoKit */;
+			targetProxy = F1CE80E9BB7CE18E8AE41602 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		018BA595E87251D4D6E53C7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = BanhoTests/BanhoTests.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Banho.app/Banho";
+			};
+			name = Release;
+		};
+		0E862778DBF176E19DAB5FA4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BanhoWatch/BanhoWatch.entitlements;
+				INFOPLIST_FILE = BanhoWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Banho;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.mietto.banho;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.watchkitapp;
+				PRODUCT_NAME = BanhoWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		1BC9C86BFB78BF6F7D1ECF5F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BanhoKit/BanhoKit.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.kit;
+				PRODUCT_MODULE_NAME = BanhoKit;
+				PRODUCT_NAME = BanhoKit;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator watchos watchsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,4";
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		4DEAF4E055027899BFAF714E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AD_HOC_CODE_SIGNING_ALLOWED = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		53B66F2838B0C78FC822272F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BanhoWidgets/BanhoWidgets.entitlements;
+				INFOPLIST_FILE = BanhoWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Banho;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.widgets;
+				PRODUCT_NAME = BanhoWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5CFB1CCC42CC833B633EE269 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Banho/Banho.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Banho/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Banho;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho;
+				PRODUCT_NAME = Banho;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CAF5B628291B150107F29F8E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = BanhoTests/BanhoTests.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Banho.app/Banho";
+			};
+			name = Debug;
+		};
+		D50BE8E26CD747D25764913C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BanhoWatch/BanhoWatch.entitlements;
+				INFOPLIST_FILE = BanhoWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Banho;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.mietto.banho;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.watchkitapp;
+				PRODUCT_NAME = BanhoWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		DBFE129F96204BA32C74EA1A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AD_HOC_CODE_SIGNING_ALLOWED = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		F6A0DF91E5EEB88BC7CBE4F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BanhoKit/BanhoKit.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.kit;
+				PRODUCT_MODULE_NAME = BanhoKit;
+				PRODUCT_NAME = BanhoKit;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator watchos watchsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,4";
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		F890CA2BBA255BE9075DDFB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Banho/Banho.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Banho/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Banho;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho;
+				PRODUCT_NAME = Banho;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FEF675F4C02455087838DFE6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = BanhoWidgets/BanhoWidgets.entitlements;
+				INFOPLIST_FILE = BanhoWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Banho;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.banho.widgets;
+				PRODUCT_NAME = BanhoWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1FD92F5B2A07EC8EA1D954A9 /* Build configuration list for PBXNativeTarget "Banho" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5CFB1CCC42CC833B633EE269 /* Debug */,
+				F890CA2BBA255BE9075DDFB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2491D630DBD70AEB1E2B7F06 /* Build configuration list for PBXProject "Banho" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DEAF4E055027899BFAF714E /* Debug */,
+				DBFE129F96204BA32C74EA1A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		433E558D9D16B6756C10CA18 /* Build configuration list for PBXNativeTarget "BanhoWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D50BE8E26CD747D25764913C /* Debug */,
+				0E862778DBF176E19DAB5FA4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D6F5EF781F2E1237701C0DCA /* Build configuration list for PBXNativeTarget "BanhoKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1BC9C86BFB78BF6F7D1ECF5F /* Debug */,
+				F6A0DF91E5EEB88BC7CBE4F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D7ECA218EBD0B5EB45C73752 /* Build configuration list for PBXNativeTarget "BanhoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAF5B628291B150107F29F8E /* Debug */,
+				018BA595E87251D4D6E53C7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E33446B8DA6BA11F5A79A097 /* Build configuration list for PBXNativeTarget "BanhoWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEF675F4C02455087838DFE6 /* Debug */,
+				53B66F2838B0C78FC822272F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 810F19E7AD4D9DDDE5E2501C /* Project object */;
+}

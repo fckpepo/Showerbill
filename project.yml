@@ -1,0 +1,225 @@
+name: Banho
+options:
+  bundleIdPrefix: io.mietto
+  deploymentTarget:
+    iOS: "27.0"
+    watchOS: "27.0"
+  developmentLanguage: pt-BR
+  knownRegions:
+    - pt-BR
+  createIntermediateGroups: true
+  groupSortPosition: top
+  postGenCommand: /bin/sh Scripts/patch_watch_embed.sh
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_REQUIRED: "NO"
+    DEVELOPMENT_TEAM: ""
+    AD_HOC_CODE_SIGNING_ALLOWED: YES
+    ENABLE_PREVIEWS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    GENERATE_INFOPLIST_FILE: YES
+    SUPPORTS_MACCATALYST: NO
+    ENABLE_MODULE_VERIFIER: NO
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+    Release:
+      SWIFT_COMPILATION_MODE: wholemodule
+
+configs:
+  Debug: debug
+  Release: release
+
+fileGroups:
+  - Banho.storekit
+  - SPEC.md
+
+targets:
+  BanhoKit:
+    type: framework
+    platform: auto
+    supportedDestinations: [iOS, watchOS]
+    sources:
+      - path: BanhoKit
+        excludes:
+          - "**/*.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mietto.banho.kit
+        PRODUCT_NAME: BanhoKit
+        PRODUCT_MODULE_NAME: BanhoKit
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+        MACH_O_TYPE: staticlib
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_ENTITLEMENTS: BanhoKit/BanhoKit.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_INSTALL_OBJC_HEADER: NO
+        SDKROOT: auto
+        IPHONEOS_DEPLOYMENT_TARGET: "27.0"
+        WATCHOS_DEPLOYMENT_TARGET: "27.0"
+
+  Banho:
+    type: application
+    platform: iOS
+    sources:
+      - path: Banho
+        excludes:
+          - "**/*.entitlements"
+      - path: Resources/Localizable.xcstrings
+    dependencies:
+      - target: BanhoKit
+        embed: false
+        link: true
+      - target: BanhoWatch
+        embed: true
+        codeSign: false
+      - target: BanhoWidgets
+        embed: true
+        codeSign: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mietto.banho
+        PRODUCT_NAME: Banho
+        INFOPLIST_FILE: Banho/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Banho/Banho.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        INFOPLIST_KEY_CFBundleDisplayName: Banho
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsMultipleScenes: NO
+    info:
+      path: Banho/Info.plist
+      properties:
+        CFBundleDisplayName: Banho
+        CFBundleName: Banho
+        NSSupportsLiveActivities: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+
+  BanhoWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: BanhoWatch
+        excludes:
+          - "**/*.entitlements"
+      - path: Resources/Localizable.xcstrings
+    dependencies:
+      - target: BanhoKit
+        embed: false
+        link: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mietto.banho.watchkitapp
+        PRODUCT_NAME: BanhoWatch
+        INFOPLIST_FILE: BanhoWatch/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BanhoWatch/BanhoWatch.entitlements
+        TARGETED_DEVICE_FAMILY: "4"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SKIP_INSTALL: YES
+        WATCHOS_DEPLOYMENT_TARGET: "27.0"
+        INFOPLIST_KEY_CFBundleDisplayName: Banho
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: io.mietto.banho
+    info:
+      path: BanhoWatch/Info.plist
+      properties:
+        CFBundleDisplayName: Banho
+        WKCompanionAppBundleIdentifier: io.mietto.banho
+        WKApplication: true
+
+  BanhoWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BanhoWidgets
+        excludes:
+          - "**/*.entitlements"
+      - path: Resources/Localizable.xcstrings
+    dependencies:
+      - target: BanhoKit
+        embed: false
+        link: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mietto.banho.widgets
+        PRODUCT_NAME: BanhoWidgets
+        INFOPLIST_FILE: BanhoWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BanhoWidgets/BanhoWidgets.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Banho
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+    info:
+      path: BanhoWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Banho
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  BanhoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BanhoTests
+        excludes:
+          - "**/*.entitlements"
+      - path: Resources/Localizable.xcstrings
+    dependencies:
+      - target: Banho
+      - target: BanhoKit
+        embed: false
+        link: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mietto.banho.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: BanhoTests/BanhoTests.entitlements
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Banho.app/Banho"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  Banho:
+    build:
+      targets:
+        Banho: all
+        BanhoKit: all
+        BanhoWatch: all
+        BanhoWidgets: all
+        BanhoTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Banho.storekit
+      commandLineArguments:
+        "-demoData": false
+        "-unlocked": false
+    test:
+      config: Debug
+      targets:
+        - BanhoTests
+  BanhoWatch:
+    build:
+      targets:
+        BanhoWatch: all
+        BanhoKit: all
+    run:
+      config: Debug
+      storeKitConfiguration: Banho.storekit
+      commandLineArguments:
+        "-demoData": false
+        "-unlocked": false
