@@ -45,10 +45,19 @@ private struct WatchLockedView: View {
 
 private struct WatchTimerView: View {
     @Environment(ShowerController.self) private var controller
+    @State private var showPresets = false
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            content(now: context.date)
+        NavigationStack {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                content(now: context.date)
+            }
+            .navigationDestination(isPresented: $showPresets) {
+                WatchPresetList(
+                    watts: { controller.settings.snapshot().watts(for: $0) },
+                    selection: presetBinding
+                )
+            }
         }
     }
 
@@ -95,12 +104,29 @@ private struct WatchTimerView: View {
                     .monospacedDigit()
 
                 if controller.settings.heat == .electric, active == nil {
-                    Picker(L10n.warm, selection: presetBinding) {
-                        ForEach(ElectricPreset.allCases) { preset in
-                            Text(L10n.presetTitle(preset)).tag(preset)
+                    let preset = controller.settings.preset
+                    let watts = controller.settings.snapshot().watts(for: preset)
+                    Button {
+                        showPresets = true
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L10n.presetTitle(preset))
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                            Text(BanhoFormat.watts(watts))
+                                .font(.body)
+                                .monospacedDigit()
+                                .foregroundStyle(.primary)
                         }
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .padding(.vertical, 6)
+                        .padding(.horizontal, 4)
                     }
-                    .labelsHidden()
+                    .buttonStyle(.glass)
+                    .accessibilityLabel(L10n.presetTitle(preset))
+                    .accessibilityValue(BanhoFormat.watts(watts))
+                    .accessibilityHint(L10n.choosePower)
+                    .accessibilityIdentifier("watch.preset")
                 }
 
                 Button {
@@ -133,5 +159,41 @@ private struct WatchTimerView: View {
                 controller.persistSettings()
             }
         )
+    }
+}
+
+private struct WatchPresetList: View {
+    var watts: (ElectricPreset) -> Double
+    @Binding var selection: ElectricPreset
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        List(ElectricPreset.allCases) { preset in
+            Button {
+                selection = preset
+                dismiss()
+            } label: {
+                HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L10n.presetTitle(preset))
+                            .font(.headline)
+                        Text(BanhoFormat.watts(watts(preset)))
+                            .font(.body)
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 4)
+                    if selection == preset {
+                        Image(systemName: "checkmark")
+                            .foregroundStyle(Color.accentColor)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(selection == preset ? .isSelected : [])
+        }
+        .navigationTitle(L10n.power)
     }
 }

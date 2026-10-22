@@ -45,10 +45,10 @@ struct SettingsView: View {
 
             if settings.heat == .electric {
                 Section {
-                    numberField(L10n.wattsSummer, value: $settings.wattsVerao, field: .summer, fraction: 0)
-                    numberField(L10n.wattsWarm, value: $settings.wattsMorno, field: .warm, fraction: 0)
-                    numberField(L10n.wattsWinter, value: $settings.wattsInverno, field: .winter, fraction: 0)
-                    numberField(L10n.priceKWh, value: $settings.pricePerKWh, field: .kWh, fraction: 4)
+                    numberField(L10n.summer, unit: BanhoFormat.unitSymbol(UnitPower.watts), value: $settings.wattsVerao, field: .summer, fraction: 0)
+                    numberField(L10n.warm, unit: BanhoFormat.unitSymbol(UnitPower.watts), value: $settings.wattsMorno, field: .warm, fraction: 0)
+                    numberField(L10n.winter, unit: BanhoFormat.unitSymbol(UnitPower.watts), value: $settings.wattsInverno, field: .winter, fraction: 0)
+                    numberField(L10n.priceKWh, unit: BanhoFormat.perKilowattHour, value: $settings.pricePerKWh, field: .kWh, fraction: 4)
                     Picker(L10n.warm, selection: Binding(
                         get: { settings.preset },
                         set: { settings.preset = $0 }
@@ -65,9 +65,9 @@ struct SettingsView: View {
 
             if settings.heat == .glp {
                 Section {
-                    numberField(L10n.bottlePrice, value: $settings.bottlePrice, field: .bottlePrice, fraction: 2)
-                    numberField(L10n.bottleKg, value: $settings.bottleKilograms, field: .bottleKg, fraction: 2)
-                    numberField(L10n.kgPerHour, value: $settings.kilogramsPerHour, field: .kgPerHour, fraction: 3)
+                    numberField(L10n.bottlePrice, unit: BanhoFormat.currencySymbol, value: $settings.bottlePrice, field: .bottlePrice, fraction: 2)
+                    numberField(L10n.bottleKg, unit: BanhoFormat.perKilogram, value: $settings.bottleKilograms, field: .bottleKg, fraction: 2)
+                    numberField(L10n.kgPerHour, unit: BanhoFormat.massPerHour, value: $settings.kilogramsPerHour, field: .kgPerHour, fraction: 3)
                     LabeledContent(L10n.pricePerKg) {
                         Text(BanhoFormat.currency(settings.snapshot().pricePerKilogram))
                             .monospacedDigit()
@@ -79,8 +79,8 @@ struct SettingsView: View {
 
             if settings.heat == .piped {
                 Section {
-                    numberField(L10n.gasPrice, value: $settings.gasPricePerCubicMeter, field: .gasPrice, fraction: 3)
-                    numberField(L10n.gasRate, value: $settings.cubicMetersPerHour, field: .gasRate, fraction: 3)
+                    numberField(L10n.gasPrice, unit: BanhoFormat.perCubicMeter, value: $settings.gasPricePerCubicMeter, field: .gasPrice, fraction: 3)
+                    numberField(L10n.gasRate, unit: BanhoFormat.volumePerHour, value: $settings.cubicMetersPerHour, field: .gasRate, fraction: 3)
                 } header: {
                     Text(L10n.pipedSection)
                 }
@@ -92,8 +92,8 @@ struct SettingsView: View {
                         controller.persistSettings()
                     }
                 if settings.includeWater {
-                    numberField(L10n.flow, value: $settings.litersPerMinute, field: .flow, fraction: 2)
-                    numberField(L10n.waterPrice, value: $settings.waterPricePerCubicMeter, field: .waterPrice, fraction: 3)
+                    numberField(L10n.flow, unit: BanhoFormat.flow, value: $settings.litersPerMinute, field: .flow, fraction: 2)
+                    numberField(L10n.waterPrice, unit: BanhoFormat.perCubicMeter, value: $settings.waterPricePerCubicMeter, field: .waterPrice, fraction: 3)
                 }
             } header: {
                 Text(L10n.waterSection)
@@ -162,21 +162,37 @@ struct SettingsView: View {
 
     private func numberField(
         _ title: String,
+        unit: String,
         value: Binding<Double>,
         field: Field,
         fraction: Int
     ) -> some View {
-        TextField(
-            title,
-            value: value,
-            format: .number.precision(.fractionLength(0...fraction))
-        )
-        .keyboardType(.decimalPad)
-        .focused($field, equals: field)
-        .onChange(of: self.field) { old, new in
-            if old == field, new != field {
-                controller.persistSettings()
+        LabeledContent {
+            HStack(spacing: 6) {
+                TextField(
+                    "",
+                    value: value,
+                    format: .number.precision(.fractionLength(0...fraction)).grouping(.automatic),
+                    prompt: Text(unit)
+                )
+                .multilineTextAlignment(.trailing)
+                .monospacedDigit()
+                .keyboardType(.decimalPad)
+                .focused($field, equals: field)
+                .onChange(of: self.field) { old, new in
+                    if old == field, new != field {
+                        controller.persistSettings()
+                    }
+                }
+                Text(unit)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .layoutPriority(1)
             }
+        } label: {
+            Text(title)
         }
+        .accessibilityElement(children: .combine)
     }
 }

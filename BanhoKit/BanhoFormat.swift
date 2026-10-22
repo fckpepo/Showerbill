@@ -1,7 +1,36 @@
 import Foundation
 
+/// Reais for every surface. Grouping and decimals follow the locale; the symbol is always `R$`.
+public enum BRLFormat {
+    public static let code = "BRL"
+    public static let symbol = "R$"
+
+    public static func string(_ value: Double, locale: Locale = .current) -> String {
+        let safe = value.isFinite ? value : 0
+        let rounded = (safe * 100).rounded() / 100
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.locale = locale
+        formatter.currencyCode = code
+        formatter.currencySymbol = symbol
+        formatter.internationalCurrencySymbol = symbol
+        formatter.minimumFractionDigits = 2
+        formatter.maximumFractionDigits = 2
+        if let text = formatter.string(from: NSNumber(value: rounded)) {
+            if text.contains(symbol) {
+                return text
+            }
+            if text.contains(code) {
+                return text.replacingOccurrences(of: code, with: symbol)
+            }
+            return text
+        }
+        return "\(symbol) \(rounded)"
+    }
+}
+
 public enum BanhoFormat {
-    public static let currencyCode = "BRL"
+    public static let currencyCode = BRLFormat.code
 
     public static func clock(_ interval: TimeInterval) -> String {
         let total = max(0, Int(interval.rounded(.down)))
@@ -23,18 +52,12 @@ public enum BanhoFormat {
     }
 
     public static func currency(_ value: Double, locale: Locale = .current) -> String {
-        let safe = value.isFinite ? value : 0
-        let rounded = (safe * 100).rounded() / 100
-        return Decimal(rounded).formatted(.currency(code: currencyCode).locale(locale))
+        BRLFormat.string(value, locale: locale)
     }
 
-    /// Symbol for BRL taken from a locale-aware currency format.
+    /// Always `R$`, including locales whose currency format would print `BRL`.
     public static var currencySymbol: String {
-        let formatted = Decimal(0).formatted(.currency(code: currencyCode))
-        let ignored = CharacterSet.decimalDigits.union(CharacterSet(charactersIn: ".,\u{00a0}\u{202f}\u{2007}\u{2009} "))
-        let scalars = formatted.unicodeScalars.filter { !ignored.contains($0) }
-        let symbol = String(String.UnicodeScalarView(scalars)).trimmingCharacters(in: .whitespaces)
-        return symbol.isEmpty ? currencyCode : symbol
+        BRLFormat.symbol
     }
 
     public static func watts(_ value: Double, locale: Locale = .current) -> String {

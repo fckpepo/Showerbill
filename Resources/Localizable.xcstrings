@@ -3394,43 +3394,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peso do botijão (%@)"
+            "value": "Peso do botijão"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cylinder weight (%@)"
+            "value": "Cylinder weight"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peso de la bombona (%@)"
+            "value": "Peso de la bombona"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "气瓶重量 (%@)"
+            "value": "气瓶重量"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボンベの重量 (%@)"
+            "value": "ボンベの重量"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flaschengewicht (%@)"
+            "value": "Flaschengewicht"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poids de la bouteille (%@)"
+            "value": "Poids de la bouteille"
           }
         }
       }
@@ -3441,43 +3441,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preço do botijão (%@)"
+            "value": "Preço do botijão"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cylinder price (%@)"
+            "value": "Cylinder price"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Precio de la bombona (%@)"
+            "value": "Precio de la bombona"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "气瓶价格 (%@)"
+            "value": "气瓶价格"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボンベの価格 (%@)"
+            "value": "ボンベの価格"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flaschenpreis (%@)"
+            "value": "Flaschenpreis"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prix de la bouteille (%@)"
+            "value": "Prix de la bouteille"
           }
         }
       }
@@ -3488,43 +3488,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vazão (%@)"
+            "value": "Vazão"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flow (%@)"
+            "value": "Flow"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Caudal (%@)"
+            "value": "Caudal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "流量 (%@)"
+            "value": "流量"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "流量 (%@)"
+            "value": "流量"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durchfluss (%@)"
+            "value": "Durchfluss"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Débit (%@)"
+            "value": "Débit"
           }
         }
       }
@@ -3582,43 +3582,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preço do gás (%@)"
+            "value": "Preço do gás"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gas price (%@)"
+            "value": "Gas price"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Precio del gas (%@)"
+            "value": "Precio del gas"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "燃气价格 (%@)"
+            "value": "燃气价格"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ガス料金 (%@)"
+            "value": "ガス料金"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gaspreis (%@)"
+            "value": "Gaspreis"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prix du gaz (%@)"
+            "value": "Prix du gaz"
           }
         }
       }
@@ -3629,43 +3629,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consumo do aquecedor (%@)"
+            "value": "Consumo do aquecedor"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heater use (%@)"
+            "value": "Heater use"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consumo del calentador (%@)"
+            "value": "Consumo del calentador"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "热水器用量 (%@)"
+            "value": "热水器用量"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "給湯器の消費 (%@)"
+            "value": "給湯器の消費"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbrauch des Erhitzers (%@)"
+            "value": "Verbrauch des Erhitzers"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consommation du chauffe-eau (%@)"
+            "value": "Consommation du chauffe-eau"
           }
         }
       }
@@ -3770,43 +3770,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consumo do aquecedor (%@)"
+            "value": "Consumo do aquecedor"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heater use (%@)"
+            "value": "Heater use"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consumo del calentador (%@)"
+            "value": "Consumo del calentador"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "热水器用量 (%@)"
+            "value": "热水器用量"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "給湯器の消費 (%@)"
+            "value": "給湯器の消費"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbrauch des Erhitzers (%@)"
+            "value": "Verbrauch des Erhitzers"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consommation du chauffe-eau (%@)"
+            "value": "Consommation du chauffe-eau"
           }
         }
       }
@@ -3817,43 +3817,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preço da energia (%@)"
+            "value": "Preço da energia"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Energy price (%@)"
+            "value": "Energy price"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Precio de la energía (%@)"
+            "value": "Precio de la energía"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "电价 (%@)"
+            "value": "电价"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "電気料金 (%@)"
+            "value": "電気料金"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Strompreis (%@)"
+            "value": "Strompreis"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prix de l’énergie (%@)"
+            "value": "Prix de l’énergie"
           }
         }
       }
@@ -4240,43 +4240,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preço da água (%@)"
+            "value": "Preço da água"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Water price (%@)"
+            "value": "Water price"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Precio del agua (%@)"
+            "value": "Precio del agua"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "水价 (%@)"
+            "value": "水价"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "水道料金 (%@)"
+            "value": "水道料金"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wasserpreis (%@)"
+            "value": "Wasserpreis"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prix de l’eau (%@)"
+            "value": "Prix de l’eau"
           }
         }
       }
@@ -4287,43 +4287,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potência no verão (%@)"
+            "value": "Potência no verão"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summer power (%@)"
+            "value": "Summer power"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potencia en verano (%@)"
+            "value": "Potencia en verano"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "夏季功率 (%@)"
+            "value": "夏季功率"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "夏の出力 (%@)"
+            "value": "夏の出力"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leistung im Sommer (%@)"
+            "value": "Leistung im Sommer"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puissance en été (%@)"
+            "value": "Puissance en été"
           }
         }
       }
@@ -4334,43 +4334,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potência morna (%@)"
+            "value": "Potência morna"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warm power (%@)"
+            "value": "Warm power"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potencia templada (%@)"
+            "value": "Potencia templada"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "温水功率 (%@)"
+            "value": "温水功率"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ぬるめの出力 (%@)"
+            "value": "ぬるめの出力"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leistung bei warm (%@)"
+            "value": "Leistung bei warm"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puissance tiède (%@)"
+            "value": "Puissance tiède"
           }
         }
       }
@@ -4381,43 +4381,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potência no inverno (%@)"
+            "value": "Potência no inverno"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Winter power (%@)"
+            "value": "Winter power"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potencia en invierno (%@)"
+            "value": "Potencia en invierno"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "冬季功率 (%@)"
+            "value": "冬季功率"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "冬の出力 (%@)"
+            "value": "冬の出力"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leistung im Winter (%@)"
+            "value": "Leistung im Winter"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puissance en hiver (%@)"
+            "value": "Puissance en hiver"
           }
         }
       }
@@ -5313,6 +5313,30 @@
             "value": "Durée"
           }
         }
+      }
+    },
+    "watch.power": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Potência" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Power" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Potencia" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "功率" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "出力" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Leistung" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Puissance" } }
+      }
+    },
+    "watch.preset.choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Escolher potência" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Choose power" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Elegir potencia" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择功率" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "出力を選ぶ" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Leistung wählen" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Choisir la puissance" } }
       }
     },
     "watch.settings": {

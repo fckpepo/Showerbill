@@ -2,6 +2,14 @@
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.2.2] - 2026-10-21
+
+### Corrigido
+
+- No Apple Watch, a potência (Verão, Morno, Inverno) aparece por extenso, com os watts, e abre uma lista em vez do seletor cortado.
+- Nos Ajustes do iPhone, cada campo numérico mostra o nome e a unidade ao lado do valor.
+- O real usa os separadores do idioma e o símbolo R$ em todos os idiomas, inclusive onde o sistema escrevia BRL.
+
 ## [1.0.0] - 2026-10-21
 
 ### Adicionado

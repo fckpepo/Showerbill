@@ -70,22 +70,22 @@ public enum L10n {
     public static var billingDay: String { t("set.billingDay", "Dia do fechamento") }
     public static var billingFooter: String { t("set.billingFooter", "O ciclo recomeça neste dia do mês. Se o mês não tiver esse dia, vale o último.") }
     public static var heatSection: String { t("set.heat", "Aquecimento") }
-    public static var wattsSummer: String { withUnit("set.wattsSummer", "Potência no verão (%@)", BanhoFormat.unitSymbol(UnitPower.watts)) }
-    public static var wattsWarm: String { withUnit("set.wattsWarm", "Potência morna (%@)", BanhoFormat.unitSymbol(UnitPower.watts)) }
-    public static var wattsWinter: String { withUnit("set.wattsWinter", "Potência no inverno (%@)", BanhoFormat.unitSymbol(UnitPower.watts)) }
-    public static var priceKWh: String { withUnit("set.kwh", "Preço da energia (%@)", BanhoFormat.perKilowattHour) }
+    public static var wattsSummer: String { t("set.wattsSummer", "Potência no verão") }
+    public static var wattsWarm: String { t("set.wattsWarm", "Potência morna") }
+    public static var wattsWinter: String { t("set.wattsWinter", "Potência no inverno") }
+    public static var priceKWh: String { t("set.kwh", "Preço da energia") }
     public static var bottleSection: String { t("set.bottle", "Botijão") }
-    public static var bottlePrice: String { withUnit("set.bottlePrice", "Preço do botijão (%@)", BanhoFormat.currencySymbol) }
-    public static var bottleKg: String { withUnit("set.bottleKg", "Peso do botijão (%@)", BanhoFormat.perKilogram) }
-    public static var kgPerHour: String { withUnit("set.kgh", "Consumo do aquecedor (%@)", BanhoFormat.massPerHour) }
+    public static var bottlePrice: String { t("set.bottlePrice", "Preço do botijão") }
+    public static var bottleKg: String { t("set.bottleKg", "Peso do botijão") }
+    public static var kgPerHour: String { t("set.kgh", "Consumo do aquecedor") }
     public static var pricePerKg: String { withUnit("set.priceKg", "Preço por %@", BanhoFormat.perKilogram) }
     public static var pipedSection: String { t("set.piped", "Gás encanado") }
-    public static var gasPrice: String { withUnit("set.gasPrice", "Preço do gás (%@)", BanhoFormat.perCubicMeter) }
-    public static var gasRate: String { withUnit("set.gasRate", "Consumo do aquecedor (%@)", BanhoFormat.volumePerHour) }
+    public static var gasPrice: String { t("set.gasPrice", "Preço do gás") }
+    public static var gasRate: String { t("set.gasRate", "Consumo do aquecedor") }
     public static var waterSection: String { t("set.water", "Água") }
     public static var includeWater: String { t("set.includeWater", "Incluir água na estimativa") }
-    public static var flow: String { withUnit("set.flow", "Vazão (%@)", BanhoFormat.flow) }
-    public static var waterPrice: String { withUnit("set.waterPrice", "Preço da água (%@)", BanhoFormat.perCubicMeter) }
+    public static var flow: String { t("set.flow", "Vazão") }
+    public static var waterPrice: String { t("set.waterPrice", "Preço da água") }
     public static var estimateFooter: String { t("set.footer", "Os valores vêm do rótulo do aquecedor e da sua conta. Estimativa aproximada. Não substitui a fatura.") }
     public static var unlockSection: String { t("set.unlock", "Desbloqueio") }
     public static var siriSection: String { t("set.siri", "Siri") }
@@ -94,6 +94,8 @@ public enum L10n {
     public static var version: String { t("set.version", "Versão") }
     public static var ok: String { t("set.ok", "OK") }
     public static var settingsOnIPhone: String { t("watch.settings", "Ajustes no iPhone") }
+    public static var power: String { t("watch.power", "Potência") }
+    public static var choosePower: String { t("watch.preset.choose", "Escolher potência") }
     public static var inProgress: String { t("widget.running", "Em andamento") }
     public static var storeWarning: String { t("store.warning", "Não foi possível abrir a pasta compartilhada. Os dados podem não ser salvos.") }
     public static var startedDialog: String { t("intent.started", "Banho iniciado.") }

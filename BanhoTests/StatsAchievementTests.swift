@@ -185,10 +185,13 @@ final class StatsAchievementTests: XCTestCase {
         let en = Locale(identifier: "en_US")
         let ptMoney = BanhoFormat.currency(12.5, locale: pt)
         let enMoney = BanhoFormat.currency(12.5, locale: en)
-        XCTAssertTrue(ptMoney.contains("12,50"))
-        XCTAssertTrue(ptMoney.contains("R$") || ptMoney.contains("BRL"))
-        XCTAssertTrue(enMoney.contains("12.50"))
-        XCTAssertTrue(enMoney.contains("R$") || enMoney.contains("BRL"))
+        XCTAssertTrue(ptMoney.contains("12,50"), ptMoney)
+        XCTAssertTrue(ptMoney.contains("R$"), ptMoney)
+        XCTAssertFalse(ptMoney.contains("BRL"), ptMoney)
+        XCTAssertTrue(enMoney.contains("12.50"), enMoney)
+        XCTAssertTrue(enMoney.contains("R$"), enMoney)
+        XCTAssertFalse(enMoney.contains("BRL"), enMoney)
+        XCTAssertEqual(BanhoFormat.currencySymbol, "R$")
         XCTAssertNotEqual(ptMoney, enMoney)
 
         let ptSpoken = BanhoFormat.spoken(90, locale: pt)
@@ -201,6 +204,16 @@ final class StatsAchievementTests: XCTestCase {
         XCTAssertTrue(watts.localizedCaseInsensitiveContains("w"))
         let minute = BanhoFormat.unitSymbol(UnitDuration.minutes, locale: en)
         XCTAssertFalse(minute.isEmpty)
+    }
+
+    func testBRLSymbolAcrossLocales() {
+        for identifier in ["es", "en", "ja", "de", "fr", "zh-Hans"] {
+            let text = BanhoFormat.currency(0.93, locale: Locale(identifier: identifier))
+            XCTAssertTrue(text.contains("R$"), "\(identifier): \(text)")
+            XCTAssertFalse(text.contains("BRL"), "\(identifier): \(text)")
+        }
+        let spanish = BanhoFormat.currency(0.93, locale: Locale(identifier: "es"))
+        XCTAssertTrue(spanish.contains("0,93"), spanish)
     }
 
     private func unlocked(_ id: String, showers: [ShowerSummary], now: Date) -> Bool {
