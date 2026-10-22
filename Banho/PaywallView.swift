@@ -32,7 +32,7 @@ struct PaywallView: View {
                         .frame(maxWidth: .infinity)
                 }
 
-                GlassEffectContainer(spacing: 8) {
+                BanhoGlassGroup(spacing: 8) {
                     VStack(spacing: 16) {
                         Button {
                             Task { await entitlements.purchase() }
@@ -40,7 +40,7 @@ struct PaywallView: View {
                             Text(L10n.unlock)
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.glassProminent)
+                        .banhoGlassButton(prominent: true)
                         .controlSize(.large)
 
                         Button {
@@ -49,7 +49,7 @@ struct PaywallView: View {
                             Text(L10n.restore)
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.glass)
+                        .banhoGlassButton()
                         .controlSize(.large)
                     }
                 }
@@ -75,7 +75,7 @@ struct PaywallView: View {
             .padding(24)
         }
         .navigationTitle(L10n.paywallTitle)
-        .toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)
+        .banhoScrollToolbar()
     }
 
     private func benefit(_ symbol: String, _ text: String) -> some View {

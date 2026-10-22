@@ -1,36 +1,72 @@
 import Foundation
 
-/// Reais for every surface. Grouping and decimals follow the locale; the symbol is always `R$`.
-public enum BRLFormat {
-    public static let code = "BRL"
-    public static let symbol = "R$"
+/// Currencies the app can label. Amounts are not converted between them.
+public enum AppCurrency: String, Codable, CaseIterable, Identifiable, Hashable, Sendable {
+    case brl = "BRL"
+    case usd = "USD"
+    case eur = "EUR"
+    case cny = "CNY"
+    case gbp = "GBP"
+    case jpy = "JPY"
 
-    public static func string(_ value: Double, locale: Locale = .current) -> String {
+    public var id: String { rawValue }
+
+    /// Locale-independent symbol. USD is `US$` and CNY is `CN¥` so they stay distinct from `$` and `¥`.
+    public var symbol: String {
+        switch self {
+        case .brl: "R$"
+        case .usd: "US$"
+        case .eur: "€"
+        case .cny: "CN¥"
+        case .gbp: "£"
+        case .jpy: "¥"
+        }
+    }
+
+    public var fractionDigits: Int {
+        self == .jpy ? 0 : 2
+    }
+
+    /// The device currency when it is one of the supported codes, otherwise reais.
+    public static func preferred(for locale: Locale = .current) -> AppCurrency {
+        let identifier = locale.currency?.identifier ?? ""
+        return AppCurrency(rawValue: identifier) ?? .brl
+    }
+}
+
+/// Selected currency symbol with the locale's grouping and decimal separators.
+public enum MoneyFormat {
+    public static func string(
+        _ value: Double,
+        currency: AppCurrency,
+        locale: Locale = .current
+    ) -> String {
+        let digits = currency.fractionDigits
         let safe = value.isFinite ? value : 0
-        let rounded = (safe * 100).rounded() / 100
+        let scale = pow(10, Double(digits))
+        let rounded = (safe * scale).rounded() / scale
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
         formatter.locale = locale
-        formatter.currencyCode = code
-        formatter.currencySymbol = symbol
-        formatter.internationalCurrencySymbol = symbol
-        formatter.minimumFractionDigits = 2
-        formatter.maximumFractionDigits = 2
+        formatter.currencyCode = currency.rawValue
+        formatter.currencySymbol = currency.symbol
+        formatter.internationalCurrencySymbol = currency.symbol
+        formatter.minimumFractionDigits = digits
+        formatter.maximumFractionDigits = digits
         if let text = formatter.string(from: NSNumber(value: rounded)) {
-            if text.contains(symbol) {
+            if text.contains(currency.symbol) {
                 return text
             }
-            if text.contains(code) {
-                return text.replacingOccurrences(of: code, with: symbol)
+            if text.contains(currency.rawValue) {
+                return text.replacingOccurrences(of: currency.rawValue, with: currency.symbol)
             }
             return text
         }
-        return "\(symbol) \(rounded)"
+        return "\(currency.symbol) \(rounded)"
     }
 }
 
 public enum BanhoFormat {
-    public static let currencyCode = BRLFormat.code
 
     public static func clock(_ interval: TimeInterval) -> String {
         let total = max(0, Int(interval.rounded(.down)))
@@ -51,13 +87,12 @@ public enum BanhoFormat {
         return formatter.string(from: Measurement(value: max(0, interval), unit: UnitDuration.seconds))
     }
 
-    public static func currency(_ value: Double, locale: Locale = .current) -> String {
-        BRLFormat.string(value, locale: locale)
-    }
-
-    /// Always `R$`, including locales whose currency format would print `BRL`.
-    public static var currencySymbol: String {
-        BRLFormat.symbol
+    public static func currency(
+        _ value: Double,
+        currency: AppCurrency = .brl,
+        locale: Locale = .current
+    ) -> String {
+        MoneyFormat.string(value, currency: currency, locale: locale)
     }
 
     public static func watts(_ value: Double, locale: Locale = .current) -> String {
@@ -74,8 +109,8 @@ public enum BanhoFormat {
         return formatter.string(from: unit)
     }
 
-    public static var perKilowattHour: String {
-        "\(currencySymbol)/\(unitSymbol(UnitEnergy.kilowattHours))"
+    public static func perKilowattHour(_ currency: AppCurrency, locale: Locale = .current) -> String {
+        "\(currency.symbol)/\(unitSymbol(UnitEnergy.kilowattHours, locale: locale))"
     }
 
     public static var perKilogram: String {
@@ -86,8 +121,12 @@ public enum BanhoFormat {
         "\(unitSymbol(UnitMass.kilograms))/\(unitSymbol(UnitDuration.hours))"
     }
 
-    public static var perCubicMeter: String {
-        "\(currencySymbol)/\(unitSymbol(UnitVolume.cubicMeters))"
+    public static func perCubicMeter(_ currency: AppCurrency, locale: Locale = .current) -> String {
+        "\(currency.symbol)/\(unitSymbol(UnitVolume.cubicMeters, locale: locale))"
+    }
+
+    public static func perKilogramPrice(_ currency: AppCurrency, locale: Locale = .current) -> String {
+        "\(currency.symbol)/\(unitSymbol(UnitMass.kilograms, locale: locale))"
     }
 
     public static var volumePerHour: String {

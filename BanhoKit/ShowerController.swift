@@ -27,6 +27,7 @@ public final class ShowerController {
             settings = created
         }
         reload()
+        refreshSnapshot()
     }
 
     public var active: ShowerRecord? {
@@ -64,6 +65,14 @@ public final class ShowerController {
     public func persistSettings() {
         settings.apply(settings.snapshot())
         commit(push: true)
+    }
+
+    /// Saves the heating preset and marks this watch as allowed to publish it.
+    /// The phone keeps every other setting and applies only the preset.
+    public func selectPreset(_ preset: ElectricPreset) {
+        watchCanSendSettings = true
+        settings.preset = preset
+        persistSettings()
     }
 
     public func seedDemoIfEmpty(now: Date = .now, calendar: Calendar = .current) {
@@ -175,7 +184,8 @@ public final class ShowerController {
             cycleSeconds: stats.totalDuration,
             cycleCost: stats.totalCost,
             cycleCount: stats.showerCount,
-            updatedAt: now
+            updatedAt: now,
+            currency: settings.currency
         )
         snapshot.save()
     }

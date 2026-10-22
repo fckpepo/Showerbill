@@ -183,15 +183,15 @@ final class StatsAchievementTests: XCTestCase {
     func testLocaleAwareCurrencyAndUnits() {
         let pt = Locale(identifier: "pt-BR")
         let en = Locale(identifier: "en_US")
-        let ptMoney = BanhoFormat.currency(12.5, locale: pt)
-        let enMoney = BanhoFormat.currency(12.5, locale: en)
+        let ptMoney = BanhoFormat.currency(12.5, currency: .brl, locale: pt)
+        let enMoney = BanhoFormat.currency(12.5, currency: .brl, locale: en)
         XCTAssertTrue(ptMoney.contains("12,50"), ptMoney)
         XCTAssertTrue(ptMoney.contains("R$"), ptMoney)
         XCTAssertFalse(ptMoney.contains("BRL"), ptMoney)
         XCTAssertTrue(enMoney.contains("12.50"), enMoney)
         XCTAssertTrue(enMoney.contains("R$"), enMoney)
         XCTAssertFalse(enMoney.contains("BRL"), enMoney)
-        XCTAssertEqual(BanhoFormat.currencySymbol, "R$")
+        XCTAssertEqual(AppCurrency.brl.symbol, "R$")
         XCTAssertNotEqual(ptMoney, enMoney)
 
         let ptSpoken = BanhoFormat.spoken(90, locale: pt)
@@ -208,12 +208,66 @@ final class StatsAchievementTests: XCTestCase {
 
     func testBRLSymbolAcrossLocales() {
         for identifier in ["es", "en", "ja", "de", "fr", "zh-Hans"] {
-            let text = BanhoFormat.currency(0.93, locale: Locale(identifier: identifier))
+            let text = BanhoFormat.currency(0.93, currency: .brl, locale: Locale(identifier: identifier))
             XCTAssertTrue(text.contains("R$"), "\(identifier): \(text)")
             XCTAssertFalse(text.contains("BRL"), "\(identifier): \(text)")
         }
-        let spanish = BanhoFormat.currency(0.93, locale: Locale(identifier: "es"))
+        let spanish = BanhoFormat.currency(0.93, currency: .brl, locale: Locale(identifier: "es"))
         XCTAssertTrue(spanish.contains("0,93"), spanish)
+    }
+
+    func testMoneyFormatPerCurrency() {
+        let english = Locale(identifier: "en_US")
+        let brazil = Locale(identifier: "pt_BR")
+        let symbols: [(AppCurrency, String)] = [
+            (.brl, "R$"),
+            (.usd, "US$"),
+            (.eur, "€"),
+            (.cny, "CN¥"),
+            (.gbp, "£"),
+            (.jpy, "¥"),
+        ]
+        for (currency, symbol) in symbols {
+            let text = MoneyFormat.string(1234.5, currency: currency, locale: english)
+            XCTAssertTrue(text.contains(symbol), "\(currency): \(text)")
+            XCTAssertFalse(text.contains(currency.rawValue), "\(currency): \(text)")
+            let grouped = MoneyFormat.string(1234.5, currency: currency == .jpy ? .usd : currency, locale: brazil)
+            if currency != .jpy {
+                XCTAssertTrue(grouped.contains("1.234,50"), "\(currency): \(grouped)")
+            }
+        }
+        let yen = MoneyFormat.string(12.5, currency: .jpy, locale: english)
+        XCTAssertTrue(yen.contains("¥"), yen)
+        XCTAssertTrue(yen.contains("13"), yen)
+        XCTAssertFalse(yen.contains("12.5"), yen)
+        XCTAssertFalse(yen.contains(".50"), yen)
+        let yuan = MoneyFormat.string(12.5, currency: .cny, locale: english)
+        XCTAssertTrue(yuan.contains("CN¥"), yuan)
+        XCTAssertFalse(yuan.contains("CNY"), yuan)
+    }
+
+    func testCurrencyPreference() {
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "pt_BR")), .brl)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "en_US")), .usd)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "fr_FR")), .eur)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "de_DE")), .eur)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "ja_JP")), .jpy)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "zh_CN")), .cny)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "en_GB")), .gbp)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "en_IN")), .brl)
+        XCTAssertEqual(AppCurrency.preferred(for: Locale(identifier: "es_MX")), .brl)
+    }
+
+    func testLegacySettingsSnapshotDefaultsCurrencyToBRL() throws {
+        var snapshot = SettingsSnapshot.standard
+        snapshot.currency = .usd
+        let data = try JSONEncoder().encode(snapshot)
+        var object = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        object.removeValue(forKey: "currency")
+        let stripped = try JSONSerialization.data(withJSONObject: object)
+        let decoded = try JSONDecoder().decode(SettingsSnapshot.self, from: stripped)
+        XCTAssertEqual(decoded.currency, .brl)
+        XCTAssertEqual(decoded.pricePerKWh, snapshot.pricePerKWh, accuracy: 0.000_001)
     }
 
     private func unlocked(_ id: String, showers: [ShowerSummary], now: Date) -> Bool {

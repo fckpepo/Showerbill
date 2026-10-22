@@ -16,7 +16,8 @@ struct CycleProvider: TimelineProvider {
             cycleSeconds: 48 * 60,
             cycleCost: 6.4,
             cycleCount: 8,
-            updatedAt: .now
+            updatedAt: .now,
+            currency: AppCurrency.preferred()
         ))
     }
 
@@ -82,7 +83,7 @@ struct CycleWidgetView: View {
                     .monospacedDigit()
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                Text("\(L10n.showerCount(entry.snapshot.cycleCount)) · \(BanhoFormat.currency(entry.snapshot.cycleCost))")
+                Text("\(L10n.showerCount(entry.snapshot.cycleCount)) · \(BanhoFormat.currency(entry.snapshot.cycleCost, currency: entry.snapshot.currency))")
                     .font(.caption)
                     .monospacedDigit()
                 Text(L10n.estimate)

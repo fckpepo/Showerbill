@@ -54,6 +54,7 @@
 		DF10EFD000DCF485E9B0D0FF /* CostCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFA243BBC273157BF6C1CD18 /* CostCalculator.swift */; };
 		E308A5C04438E3096879B96C /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = E061E85D80B7CFD2DAC8722B /* PhoneSync.swift */; };
 		E4D674DF57DAA665ED0CC4C5 /* StatsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B385E417289A926752CB4624 /* StatsEngine.swift */; };
+		E4DD5E8EB2CAB718AB090309 /* GlassChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE73640D5B0247A8E6005E18 /* GlassChrome.swift */; };
 		F2D45619B8F02D44A534D090 /* BanhoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3194C5211E56530CDC77A47E /* BanhoKit.framework */; };
 		F5ECC6C91A74ECEA726BFE80 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A091EA5668AA2A9C6769489 /* InfoPlist.xcstrings */; };
 		FC6A2E77E61B6C3395187B44 /* CostCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A641B8EC4E94EA45FFA212 /* CostCalculatorTests.swift */; };
@@ -181,6 +182,7 @@
 		BFA243BBC273157BF6C1CD18 /* CostCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostCalculator.swift; sourceTree = "<group>"; };
 		C01CEE59331101A01880033C /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		CDDDBAB22CC2CF2434024831 /* BanhoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BanhoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE73640D5B0247A8E6005E18 /* GlassChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassChrome.swift; sourceTree = "<group>"; };
 		D66050C6546F196A866B0680 /* CycleWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CycleWidget.swift; sourceTree = "<group>"; };
 		D85F4192552F24EE5252352F /* Banho.storekit */ = {isa = PBXFileReference; path = Banho.storekit; sourceTree = "<group>"; };
 		E061E85D80B7CFD2DAC8722B /* PhoneSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
@@ -324,6 +326,7 @@
 				586B3D4234A0322E867C99F9 /* BillingCycle.swift */,
 				BFA243BBC273157BF6C1CD18 /* CostCalculator.swift */,
 				B268DB56CE2BD4A635FDA1EE /* EntitlementStore.swift */,
+				CE73640D5B0247A8E6005E18 /* GlassChrome.swift */,
 				B90E0C846ACBF43F68C354D9 /* L10n.swift */,
 				93B410375EA4F50935B1B750 /* Records.swift */,
 				F858F99F4FBC676C675A023A /* SettingsSnapshot.swift */,
@@ -602,6 +605,7 @@
 				983F52D6280FB23858A83C6B /* BillingCycle.swift in Sources */,
 				DF10EFD000DCF485E9B0D0FF /* CostCalculator.swift in Sources */,
 				C1731E84613BB3FC4A5B7892 /* EntitlementStore.swift in Sources */,
+				E4DD5E8EB2CAB718AB090309 /* GlassChrome.swift in Sources */,
 				4B4CE73D89E8D2BF1F806A66 /* L10n.swift in Sources */,
 				151B33B642BFA7AFB5B1E3BC /* Records.swift in Sources */,
 				7C345998DEB0C7534E627FFF /* SettingsSnapshot.swift in Sources */,
@@ -688,7 +692,7 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Release;
 		};
@@ -705,7 +709,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GENERATE_INFOPLIST_FILE = YES;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -723,7 +727,7 @@
 				SWIFT_INSTALL_OBJC_HEADER = NO;
 				TARGETED_DEVICE_FAMILY = "1,2,4";
 				VERSIONING_SYSTEM = "apple-generic";
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Debug;
 		};
@@ -787,7 +791,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -799,7 +803,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Debug;
 		};
@@ -879,7 +883,7 @@
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Debug;
 		};
@@ -937,7 +941,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -948,7 +952,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Release;
 		};
@@ -965,7 +969,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GENERATE_INFOPLIST_FILE = YES;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -983,7 +987,7 @@
 				SWIFT_INSTALL_OBJC_HEADER = NO;
 				TARGETED_DEVICE_FAMILY = "1,2,4";
 				VERSIONING_SYSTEM = "apple-generic";
-				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Release;
 		};

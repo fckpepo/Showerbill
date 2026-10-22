@@ -32,7 +32,7 @@ private struct WatchLockedView: View {
                 Button(L10n.restore) {
                     Task { await entitlements.restore() }
                 }
-                .buttonStyle(.glass)
+                .banhoGlassButton()
                 if let error = entitlements.errorMessage {
                     Text(error)
                         .font(.caption2)
@@ -53,10 +53,10 @@ private struct WatchTimerView: View {
                 content(now: context.date)
             }
             .navigationDestination(isPresented: $showPresets) {
-                WatchPresetList(
-                    watts: { controller.settings.snapshot().watts(for: $0) },
-                    selection: presetBinding
-                )
+                WatchPresetList(selection: controller.settings.preset) { preset in
+                    controller.selectPreset(preset)
+                    showPresets = false
+                }
             }
         }
     }
@@ -83,7 +83,7 @@ private struct WatchTimerView: View {
                         .lineLimit(1)
                         .accessibilityLabel(L10n.time)
                         .accessibilityValue(BanhoFormat.spoken(elapsed))
-                    Text(BanhoFormat.currency(liveCost))
+                    Text(BanhoFormat.currency(liveCost, currency: controller.settings.currency))
                         .font(.headline)
                         .monospacedDigit()
                     Text(L10n.estimate)
@@ -105,27 +105,19 @@ private struct WatchTimerView: View {
 
                 if controller.settings.heat == .electric, active == nil {
                     let preset = controller.settings.preset
-                    let watts = controller.settings.snapshot().watts(for: preset)
                     Button {
                         showPresets = true
                     } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L10n.presetTitle(preset))
-                                .font(.headline)
-                                .foregroundStyle(.primary)
-                            Text(BanhoFormat.watts(watts))
-                                .font(.body)
-                                .monospacedDigit()
-                                .foregroundStyle(.primary)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 4)
+                        Text(L10n.presetTitle(preset))
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                            .padding(.vertical, 6)
+                            .padding(.horizontal, 4)
                     }
-                    .buttonStyle(.glass)
+                    .banhoGlassButton()
                     .accessibilityLabel(L10n.presetTitle(preset))
-                    .accessibilityValue(BanhoFormat.watts(watts))
-                    .accessibilityHint(L10n.choosePower)
+                    .accessibilityHint(L10n.chooseTemperature)
                     .accessibilityIdentifier("watch.preset")
                 }
 
@@ -141,7 +133,7 @@ private struct WatchTimerView: View {
                         systemImage: active == nil ? "play.fill" : "stop.fill"
                     )
                 }
-                .buttonStyle(.glassProminent)
+                .banhoGlassButton(prominent: true)
                 .tint(active == nil ? Color.accentColor : Color.red)
 
                 Text(L10n.settingsOnIPhone)
@@ -151,49 +143,38 @@ private struct WatchTimerView: View {
         }
     }
 
-    private var presetBinding: Binding<ElectricPreset> {
-        Binding(
-            get: { controller.settings.preset },
-            set: { newValue in
-                controller.settings.preset = newValue
-                controller.persistSettings()
-            }
-        )
-    }
 }
 
 private struct WatchPresetList: View {
-    var watts: (ElectricPreset) -> Double
-    @Binding var selection: ElectricPreset
-    @Environment(\.dismiss) private var dismiss
+    var selection: ElectricPreset
+    var onSelect: (ElectricPreset) -> Void
 
     var body: some View {
-        List(ElectricPreset.allCases) { preset in
-            Button {
-                selection = preset
-                dismiss()
-            } label: {
-                HStack(spacing: 8) {
-                    VStack(alignment: .leading, spacing: 2) {
+        // The button stays unmodified. watchOS only delivers the row tap when
+        // the list itself owns the button style; `.plain` on the button swallows it.
+        List {
+            ForEach(ElectricPreset.allCases) { preset in
+                Button {
+                    onSelect(preset)
+                } label: {
+                    HStack(spacing: 8) {
                         Text(L10n.presetTitle(preset))
                             .font(.headline)
-                        Text(BanhoFormat.watts(watts(preset)))
-                            .font(.body)
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                        Spacer(minLength: 4)
+                        if selection == preset {
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(Color.accentColor)
+                                .accessibilityHidden(true)
+                        }
                     }
-                    Spacer(minLength: 4)
-                    if selection == preset {
-                        Image(systemName: "checkmark")
-                            .foregroundStyle(Color.accentColor)
-                            .accessibilityHidden(true)
-                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(selection == preset ? .isSelected : [])
                 }
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(selection == preset ? .isSelected : [])
         }
-        .navigationTitle(L10n.power)
+        .buttonStyle(.borderless)
+        .navigationTitle(L10n.temperature)
     }
 }

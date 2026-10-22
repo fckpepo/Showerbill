@@ -140,6 +140,7 @@ public final class SettingsRecord {
     public var includeWater: Bool
     public var litersPerMinute: Double
     public var waterPricePerCubicMeter: Double
+    public var currencyRaw: String = AppCurrency.brl.rawValue
 
     public init(snapshot: SettingsSnapshot = .standard) {
         let value = snapshot.clamped()
@@ -158,6 +159,7 @@ public final class SettingsRecord {
         includeWater = value.includeWater
         litersPerMinute = value.litersPerMinute
         waterPricePerCubicMeter = value.waterPricePerCubicMeter
+        currencyRaw = value.currency.rawValue
     }
 
     public var heat: HeatKind {
@@ -168,6 +170,11 @@ public final class SettingsRecord {
     public var preset: ElectricPreset {
         get { ElectricPreset(rawValue: presetRaw) ?? .morno }
         set { presetRaw = newValue.rawValue }
+    }
+
+    public var currency: AppCurrency {
+        get { AppCurrency(rawValue: currencyRaw) ?? .brl }
+        set { currencyRaw = newValue.rawValue }
     }
 
     public func snapshot() -> SettingsSnapshot {
@@ -186,7 +193,8 @@ public final class SettingsRecord {
             cubicMetersPerHour: cubicMetersPerHour,
             includeWater: includeWater,
             litersPerMinute: litersPerMinute,
-            waterPricePerCubicMeter: waterPricePerCubicMeter
+            waterPricePerCubicMeter: waterPricePerCubicMeter,
+            currency: currency
         ).clamped()
     }
 
@@ -207,5 +215,6 @@ public final class SettingsRecord {
         includeWater = value.includeWater
         litersPerMinute = value.litersPerMinute
         waterPricePerCubicMeter = value.waterPricePerCubicMeter
+        currency = value.currency
     }
 }

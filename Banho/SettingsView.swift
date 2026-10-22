@@ -28,6 +28,22 @@ struct SettingsView: View {
             }
 
             Section {
+                Picker(L10n.currencySection, selection: Binding(
+                    get: { settings.currency },
+                    set: { settings.currency = $0 }
+                )) {
+                    ForEach(AppCurrency.allCases) { currency in
+                        Text(L10n.currencyTitle(currency)).tag(currency)
+                    }
+                }
+                .onChange(of: settings.currencyRaw) { _, _ in
+                    controller.persistSettings()
+                }
+            } header: {
+                Text(L10n.currencySection)
+            }
+
+            Section {
                 Picker(L10n.heatSection, selection: Binding(
                     get: { settings.heat },
                     set: { settings.heat = $0 }
@@ -48,8 +64,8 @@ struct SettingsView: View {
                     numberField(L10n.summer, unit: BanhoFormat.unitSymbol(UnitPower.watts), value: $settings.wattsVerao, field: .summer, fraction: 0)
                     numberField(L10n.warm, unit: BanhoFormat.unitSymbol(UnitPower.watts), value: $settings.wattsMorno, field: .warm, fraction: 0)
                     numberField(L10n.winter, unit: BanhoFormat.unitSymbol(UnitPower.watts), value: $settings.wattsInverno, field: .winter, fraction: 0)
-                    numberField(L10n.priceKWh, unit: BanhoFormat.perKilowattHour, value: $settings.pricePerKWh, field: .kWh, fraction: 4)
-                    Picker(L10n.warm, selection: Binding(
+                    numberField(L10n.priceKWh, unit: BanhoFormat.perKilowattHour(settings.currency), value: $settings.pricePerKWh, field: .kWh, fraction: 4)
+                    Picker(L10n.defaultTemperature, selection: Binding(
                         get: { settings.preset },
                         set: { settings.preset = $0 }
                     )) {
@@ -65,11 +81,11 @@ struct SettingsView: View {
 
             if settings.heat == .glp {
                 Section {
-                    numberField(L10n.bottlePrice, unit: BanhoFormat.currencySymbol, value: $settings.bottlePrice, field: .bottlePrice, fraction: 2)
+                    numberField(L10n.bottlePrice, unit: settings.currency.symbol, value: $settings.bottlePrice, field: .bottlePrice, fraction: 2)
                     numberField(L10n.bottleKg, unit: BanhoFormat.perKilogram, value: $settings.bottleKilograms, field: .bottleKg, fraction: 2)
                     numberField(L10n.kgPerHour, unit: BanhoFormat.massPerHour, value: $settings.kilogramsPerHour, field: .kgPerHour, fraction: 3)
-                    LabeledContent(L10n.pricePerKg) {
-                        Text(BanhoFormat.currency(settings.snapshot().pricePerKilogram))
+                    LabeledContent(L10n.pricePerKg(settings.currency)) {
+                        Text(BanhoFormat.currency(settings.snapshot().pricePerKilogram, currency: settings.currency))
                             .monospacedDigit()
                     }
                 } header: {
@@ -79,7 +95,7 @@ struct SettingsView: View {
 
             if settings.heat == .piped {
                 Section {
-                    numberField(L10n.gasPrice, unit: BanhoFormat.perCubicMeter, value: $settings.gasPricePerCubicMeter, field: .gasPrice, fraction: 3)
+                    numberField(L10n.gasPrice, unit: BanhoFormat.perCubicMeter(settings.currency), value: $settings.gasPricePerCubicMeter, field: .gasPrice, fraction: 3)
                     numberField(L10n.gasRate, unit: BanhoFormat.volumePerHour, value: $settings.cubicMetersPerHour, field: .gasRate, fraction: 3)
                 } header: {
                     Text(L10n.pipedSection)
@@ -93,7 +109,7 @@ struct SettingsView: View {
                     }
                 if settings.includeWater {
                     numberField(L10n.flow, unit: BanhoFormat.flow, value: $settings.litersPerMinute, field: .flow, fraction: 2)
-                    numberField(L10n.waterPrice, unit: BanhoFormat.perCubicMeter, value: $settings.waterPricePerCubicMeter, field: .waterPrice, fraction: 3)
+                    numberField(L10n.waterPrice, unit: BanhoFormat.perCubicMeter(settings.currency), value: $settings.waterPricePerCubicMeter, field: .waterPrice, fraction: 3)
                 }
             } header: {
                 Text(L10n.waterSection)
@@ -134,9 +150,11 @@ struct SettingsView: View {
             }
         }
         .navigationTitle(L10n.settings)
-        .toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)
+        .banhoScrollToolbar()
         .toolbar {
-            ToolbarSpacer(.flexible, placement: .keyboard)
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(.flexible, placement: .keyboard)
+            }
             ToolbarItem(placement: .keyboard) {
                 Button(L10n.ok) {
                     field = nil

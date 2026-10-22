@@ -3200,6 +3200,90 @@
         }
       }
     },
+    "currency.BRL": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Real (R$)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Brazilian real (R$)" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Real (R$)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "雷亚尔 (R$)" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "レアル (R$)" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Real (R$)" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Real (R$)" } }
+      }
+    },
+    "currency.CNY": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Yuan (CN¥)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Chinese yuan (CN¥)" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Yuan (CN¥)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "人民币 (CN¥)" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "人民元 (CN¥)" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Yuan (CN¥)" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Yuan (CN¥)" } }
+      }
+    },
+    "currency.EUR": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Euro (€)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Euro (€)" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Euro (€)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "欧元 (€)" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "ユーロ (€)" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Euro (€)" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Euro (€)" } }
+      }
+    },
+    "currency.GBP": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Libra (£)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Pound (£)" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Libra (£)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "英镑 (£)" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "ポンド (£)" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Pfund (£)" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Livre (£)" } }
+      }
+    },
+    "currency.JPY": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Iene (¥)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Yen (¥)" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Yen (¥)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "日元 (¥)" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "円 (¥)" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Yen (¥)" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Yen (¥)" } }
+      }
+    },
+    "currency.USD": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Dólar (US$)" } },
+        "en": { "stringUnit": { "state": "translated", "value": "US dollar (US$)" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Dólar (US$)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "美元 (US$)" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "米ドル (US$)" } },
+        "de": { "stringUnit": { "state": "translated", "value": "US-Dollar (US$)" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Dollar US (US$)" } }
+      }
+    },
+    "set.currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Moeda" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Currency" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Moneda" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "货币" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "通貨" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Währung" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Devise" } }
+      }
+    },
     "set.billing": {
       "extractionState": "manual",
       "localizations": {
@@ -5315,6 +5399,30 @@
         }
       }
     },
+    "set.defaultTemperature": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Temperatura padrão" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Default temperature" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Temperatura predeterminada" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "默认温度" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "標準の温度" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Standardtemperatur" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Température par défaut" } }
+      }
+    },
+    "watch.temperature": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Temperatura" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Temperature" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Temperatura" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "温度" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "温度" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Temperatur" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Température" } }
+      }
+    },
     "watch.power": {
       "extractionState": "manual",
       "localizations": {
@@ -5330,13 +5438,13 @@
     "watch.preset.choose": {
       "extractionState": "manual",
       "localizations": {
-        "pt-BR": { "stringUnit": { "state": "translated", "value": "Escolher potência" } },
-        "en": { "stringUnit": { "state": "translated", "value": "Choose power" } },
-        "es": { "stringUnit": { "state": "translated", "value": "Elegir potencia" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择功率" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "出力を選ぶ" } },
-        "de": { "stringUnit": { "state": "translated", "value": "Leistung wählen" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Choisir la puissance" } }
+        "pt-BR": { "stringUnit": { "state": "translated", "value": "Escolher temperatura" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Choose temperature" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Elegir temperatura" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择温度" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "温度を選ぶ" } },
+        "de": { "stringUnit": { "state": "translated", "value": "Temperatur wählen" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Choisir la température" } }
       }
     },
     "watch.settings": {

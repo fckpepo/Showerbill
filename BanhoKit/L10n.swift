@@ -78,7 +78,20 @@ public enum L10n {
     public static var bottlePrice: String { t("set.bottlePrice", "Preço do botijão") }
     public static var bottleKg: String { t("set.bottleKg", "Peso do botijão") }
     public static var kgPerHour: String { t("set.kgh", "Consumo do aquecedor") }
-    public static var pricePerKg: String { withUnit("set.priceKg", "Preço por %@", BanhoFormat.perKilogram) }
+    public static var currencySection: String { t("set.currency", "Moeda") }
+    public static func currencyTitle(_ currency: AppCurrency) -> String {
+        switch currency {
+        case .brl: t("currency.BRL", "Real (R$)")
+        case .usd: t("currency.USD", "Dólar (US$)")
+        case .eur: t("currency.EUR", "Euro (€)")
+        case .cny: t("currency.CNY", "Yuan (CN¥)")
+        case .gbp: t("currency.GBP", "Libra (£)")
+        case .jpy: t("currency.JPY", "Iene (¥)")
+        }
+    }
+    public static func pricePerKg(_ currency: AppCurrency) -> String {
+        withUnit("set.priceKg", "Preço por %@", BanhoFormat.perKilogramPrice(currency))
+    }
     public static var pipedSection: String { t("set.piped", "Gás encanado") }
     public static var gasPrice: String { t("set.gasPrice", "Preço do gás") }
     public static var gasRate: String { t("set.gasRate", "Consumo do aquecedor") }
@@ -93,9 +106,10 @@ public enum L10n {
     public static var about: String { t("set.about", "Sobre") }
     public static var version: String { t("set.version", "Versão") }
     public static var ok: String { t("set.ok", "OK") }
+    public static var defaultTemperature: String { t("set.defaultTemperature", "Temperatura padrão") }
     public static var settingsOnIPhone: String { t("watch.settings", "Ajustes no iPhone") }
-    public static var power: String { t("watch.power", "Potência") }
-    public static var choosePower: String { t("watch.preset.choose", "Escolher potência") }
+    public static var temperature: String { t("watch.temperature", "Temperatura") }
+    public static var chooseTemperature: String { t("watch.preset.choose", "Escolher temperatura") }
     public static var inProgress: String { t("widget.running", "Em andamento") }
     public static var storeWarning: String { t("store.warning", "Não foi possível abrir a pasta compartilhada. Os dados podem não ser salvos.") }
     public static var startedDialog: String { t("intent.started", "Banho iniciado.") }

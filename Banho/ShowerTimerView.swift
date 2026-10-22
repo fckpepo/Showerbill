@@ -10,7 +10,7 @@ struct ShowerTimerView: View {
             timerContent(now: context.date)
         }
         .navigationTitle(L10n.appName)
-        .toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)
+        .banhoScrollToolbar()
     }
 
     private func timerContent(now: Date) -> some View {
@@ -84,7 +84,7 @@ struct ShowerTimerView: View {
             Text(L10n.showerCost)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Text(BanhoFormat.currency(live.totalCost))
+            Text(BanhoFormat.currency(live.totalCost, currency: controller.settings.currency))
                 .font(.title.weight(.semibold))
                 .monospacedDigit()
             Text(L10n.estimate)
@@ -104,7 +104,7 @@ struct ShowerTimerView: View {
             HStack {
                 metric(L10n.time, BanhoFormat.clock(stats.totalDuration))
                 Spacer()
-                metric(L10n.cost, BanhoFormat.currency(stats.totalCost))
+                metric(L10n.cost, BanhoFormat.currency(stats.totalCost, currency: controller.settings.currency))
             }
             Text(L10n.showerCount(stats.showerCount))
                 .font(.subheadline)
@@ -146,7 +146,7 @@ struct ShowerTimerView: View {
             )
             .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.glassProminent)
+        .banhoGlassButton(prominent: true)
         .controlSize(.extraLarge)
         .tint(isRunning ? Color.red : Color.accentColor)
         .accessibilityIdentifier(isRunning ? "banho.stop" : "banho.start")
@@ -160,7 +160,7 @@ private struct PresetGlassPicker: View {
     var onSelect: (ElectricPreset) -> Void
 
     var body: some View {
-        GlassEffectContainer(spacing: 8) {
+        BanhoGlassGroup(spacing: 8) {
             HStack(spacing: 12) {
                 ForEach(ElectricPreset.allCases) { preset in
                     let isSelected = preset == selection
@@ -185,7 +185,7 @@ private struct PresetGlassPicker: View {
                         .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: .capsule)
+                    .banhoGlass(in: Capsule(), interactive: true)
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }

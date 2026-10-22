@@ -16,6 +16,7 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
     public var includeWater: Bool
     public var litersPerMinute: Double
     public var waterPricePerCubicMeter: Double
+    public var currency: AppCurrency
 
     public init(
         billingResetDay: Int,
@@ -32,7 +33,8 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
         cubicMetersPerHour: Double,
         includeWater: Bool,
         litersPerMinute: Double,
-        waterPricePerCubicMeter: Double
+        waterPricePerCubicMeter: Double,
+        currency: AppCurrency = .brl
     ) {
         self.billingResetDay = billingResetDay
         self.heat = heat
@@ -49,6 +51,7 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
         self.includeWater = includeWater
         self.litersPerMinute = litersPerMinute
         self.waterPricePerCubicMeter = waterPricePerCubicMeter
+        self.currency = currency
     }
 
     public static var standard: SettingsSnapshot {
@@ -67,7 +70,8 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
             cubicMetersPerHour: 1,
             includeWater: false,
             litersPerMinute: 8,
-            waterPricePerCubicMeter: 8.5
+            waterPricePerCubicMeter: 8.5,
+            currency: AppCurrency.preferred()
         )
     }
 
@@ -119,5 +123,60 @@ public struct SettingsSnapshot: Equatable, Sendable, Codable {
     private func finiteNonNegative(_ value: Double) -> Double {
         guard value.isFinite else { return 0 }
         return max(0, value)
+    }
+}
+
+extension SettingsSnapshot {
+    private enum CodingKeys: String, CodingKey {
+        case billingResetDay, heat, preset, wattsVerao, wattsMorno, wattsInverno
+        case pricePerKWh, bottlePrice, bottleKilograms, kilogramsPerHour
+        case gasPricePerCubicMeter, cubicMetersPerHour, includeWater
+        case litersPerMinute, waterPricePerCubicMeter, currency
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        billingResetDay = try container.decode(Int.self, forKey: .billingResetDay)
+        heat = try container.decode(HeatKind.self, forKey: .heat)
+        preset = try container.decode(ElectricPreset.self, forKey: .preset)
+        wattsVerao = try container.decode(Double.self, forKey: .wattsVerao)
+        wattsMorno = try container.decode(Double.self, forKey: .wattsMorno)
+        wattsInverno = try container.decode(Double.self, forKey: .wattsInverno)
+        pricePerKWh = try container.decode(Double.self, forKey: .pricePerKWh)
+        bottlePrice = try container.decode(Double.self, forKey: .bottlePrice)
+        bottleKilograms = try container.decode(Double.self, forKey: .bottleKilograms)
+        kilogramsPerHour = try container.decode(Double.self, forKey: .kilogramsPerHour)
+        gasPricePerCubicMeter = try container.decode(Double.self, forKey: .gasPricePerCubicMeter)
+        cubicMetersPerHour = try container.decode(Double.self, forKey: .cubicMetersPerHour)
+        includeWater = try container.decode(Bool.self, forKey: .includeWater)
+        litersPerMinute = try container.decode(Double.self, forKey: .litersPerMinute)
+        waterPricePerCubicMeter = try container.decode(Double.self, forKey: .waterPricePerCubicMeter)
+        // Saved settings from before the picker were reais. A missing key stays BRL.
+        if let raw = try container.decodeIfPresent(String.self, forKey: .currency),
+           let parsed = AppCurrency(rawValue: raw) {
+            currency = parsed
+        } else {
+            currency = .brl
+        }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(billingResetDay, forKey: .billingResetDay)
+        try container.encode(heat, forKey: .heat)
+        try container.encode(preset, forKey: .preset)
+        try container.encode(wattsVerao, forKey: .wattsVerao)
+        try container.encode(wattsMorno, forKey: .wattsMorno)
+        try container.encode(wattsInverno, forKey: .wattsInverno)
+        try container.encode(pricePerKWh, forKey: .pricePerKWh)
+        try container.encode(bottlePrice, forKey: .bottlePrice)
+        try container.encode(bottleKilograms, forKey: .bottleKilograms)
+        try container.encode(kilogramsPerHour, forKey: .kilogramsPerHour)
+        try container.encode(gasPricePerCubicMeter, forKey: .gasPricePerCubicMeter)
+        try container.encode(cubicMetersPerHour, forKey: .cubicMetersPerHour)
+        try container.encode(includeWater, forKey: .includeWater)
+        try container.encode(litersPerMinute, forKey: .litersPerMinute)
+        try container.encode(waterPricePerCubicMeter, forKey: .waterPricePerCubicMeter)
+        try container.encode(currency.rawValue, forKey: .currency)
     }
 }

@@ -9,7 +9,7 @@ struct AchievementsView: View {
             content(now: context.date)
         }
         .navigationTitle(L10n.achievements)
-        .toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)
+        .banhoScrollToolbar()
     }
 
     private func content(now: Date) -> some View {
@@ -86,7 +86,7 @@ struct AchievementsView: View {
         return VStack(alignment: .leading, spacing: 4) {
             Text(shower.startedAt.formatted(date: .abbreviated, time: .shortened))
                 .font(.subheadline.weight(.semibold))
-            Text("\(BanhoFormat.clock(shower.duration)) · \(BanhoFormat.currency(shower.totalCost)) · \(L10n.presetTitle(shower.preset))")
+            Text("\(BanhoFormat.clock(shower.duration)) · \(BanhoFormat.currency(shower.totalCost, currency: controller.settings.currency)) · \(L10n.presetTitle(shower.preset))")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

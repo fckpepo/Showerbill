@@ -18,7 +18,7 @@ struct StatsView: View {
             content(now: context.date)
         }
         .navigationTitle(L10n.stats)
-        .toolbarMinimizationBehavior(.onScrollDown, for: .navigationBar)
+        .banhoScrollToolbar()
     }
 
     private func content(now: Date) -> some View {
@@ -76,7 +76,7 @@ struct StatsView: View {
     private func averages(_ stats: CycleStats) -> some View {
         HStack(spacing: 12) {
             statTile(L10n.averageDuration, BanhoFormat.clock(stats.averageDuration))
-            statTile(L10n.averageCost, BanhoFormat.currency(stats.averageCost))
+            statTile(L10n.averageCost, BanhoFormat.currency(stats.averageCost, currency: controller.settings.currency))
             statTile(L10n.thisCycle, L10n.showerCount(stats.showerCount))
         }
     }
@@ -112,7 +112,7 @@ struct StatsView: View {
             )
             .foregroundStyle(Color.accentColor)
         }
-        .chartYAxisLabel(metric == .time ? BanhoFormat.unitSymbol(UnitDuration.minutes) : BanhoFormat.currencySymbol)
+        .chartYAxisLabel(metric == .time ? BanhoFormat.unitSymbol(UnitDuration.minutes) : controller.settings.currency.symbol)
     }
 
     private func cycleRow(_ cycle: BillingCycle, summaries: [ShowerSummary], now: Date) -> some View {
@@ -132,7 +132,7 @@ struct StatsView: View {
                         }
                 }
             }
-            Text("\(L10n.showerCount(stats.showerCount)) · \(BanhoFormat.clock(stats.totalDuration)) · \(BanhoFormat.currency(stats.totalCost))")
+            Text("\(L10n.showerCount(stats.showerCount)) · \(BanhoFormat.clock(stats.totalDuration)) · \(BanhoFormat.currency(stats.totalCost, currency: controller.settings.currency))")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

@@ -7,7 +7,7 @@ O custo é sempre uma estimativa aproximada. Ele não substitui a conta de luz, 
 ## O que o app faz
 
 - Cronômetro grande, com início e fim no iPhone, no Watch e pela Siri.
-- Estimativa de energia elétrica (presets Verão, Morno e Inverno), gás GLP ou gás encanado, e água opcional. A moeda continua sendo o real (BRL), formatada para o idioma do aparelho. Duração, potência e volume usam as unidades do sistema.
+- Estimativa de energia elétrica (presets Verão, Morno e Inverno), gás GLP ou gás encanado, e água opcional. A moeda é escolhida nos Ajustes: real (R$), dólar (US$), euro (€), yuan (CN¥), libra (£) ou iene (¥). Os números seguem o idioma do aparelho. Não há conversão entre moedas. Se a moeda do aparelho estiver nessa lista, ela começa selecionada; caso contrário, o padrão é o real. Duração, potência e volume usam as unidades do sistema.
 - Ciclo de faturamento com dia de fechamento. Meses curtos usam o último dia.
 - Estatísticas com gráficos e um ranking do ciclo, além de conquistas. Esses dois separadores ficam atrás da compra única `io.mietto.banho.unlock`.
 - Sincronização de início e fim entre iPhone e Watch. Os ajustes do iPhone prevalecem.
@@ -15,7 +15,7 @@ O custo é sempre uma estimativa aproximada. Ele não substitui a conta de luz, 
 
 ## Requisitos
 
-- Xcode 27, com iOS 27 e watchOS 27
+- Xcode 27. O app exige iOS 18 e watchOS 11. No iOS 26 e no watchOS 26 os controles usam Liquid Glass; nas versões anteriores, botões com borda e materiais do sistema.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
 ## Gerar e compilar

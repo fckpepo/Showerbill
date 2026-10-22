@@ -20,7 +20,10 @@ enum LiveShower {
             }
             return
         }
-        let attributes = ShowerActivityAttributes(presetTitle: L10n.presetTitle(active.preset))
+        let attributes = ShowerActivityAttributes(
+            presetTitle: L10n.presetTitle(active.preset),
+            currencyCode: controller.settings.currency.rawValue
+        )
         _ = try? Activity.request(attributes: attributes, content: content)
     }
 }

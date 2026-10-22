@@ -2,6 +2,18 @@
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] - 2026-10-21
+
+### Adicionado
+
+- Seletor de moeda nos Ajustes: BRL, USD, EUR, CNY, GBP e JPY. O símbolo fica fixo (R$, US$, €, CN¥, £, ¥) e o agrupamento dos números segue o idioma. O iene não usa centavos. Não há conversão.
+- A moeda escolhida fica nos ajustes compartilhados do App Group e segue para o Watch, o widget e a Live Activity. O padrão é a moeda do aparelho, quando ela está na lista, ou o real.
+
+### Alterado
+
+- Implantação mínima: iOS 18 e watchOS 11, inclusive o widget. A partir do iOS 26 e do watchOS 26 os controles usam Liquid Glass. Antes disso, materiais e botões com borda.
+- No Apple Watch, o botão de aquecimento mostra só o nome do preset.
+
 ## [0.2.2] - 2026-10-21
 
 ### Corrigido

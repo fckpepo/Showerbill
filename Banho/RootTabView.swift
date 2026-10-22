@@ -40,7 +40,7 @@ struct RootTabView: View {
                 }
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .banhoTabBarMinimizes()
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 PhoneSync.shared.push()
