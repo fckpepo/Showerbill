@@ -1276,43 +1276,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         }
       }
@@ -2548,43 +2548,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho Completo"
+            "value": "Showerbill Pro"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho Complete"
+            "value": "Showerbill Pro"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho Completo"
+            "value": "Showerbill Pro"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho 完整版"
+            "value": "Showerbill Pro"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho コンプリート"
+            "value": "Showerbill Pro"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho Komplett"
+            "value": "Showerbill Pro"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho Complet"
+            "value": "Showerbill Pro"
           }
         }
       }
@@ -2736,43 +2736,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compre o desbloqueio no app Banho do iPhone para cronometrar pelo relógio."
+            "value": "Compre o desbloqueio no app Showerbill do iPhone para cronometrar pelo relógio."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buy the unlock in the Banho app on iPhone to time showers from the watch."
+            "value": "Buy the unlock in the Showerbill app on iPhone to time showers from the watch."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compra el desbloqueo en la app Banho del iPhone para cronometrar desde el reloj."
+            "value": "Compra el desbloqueo en la app Showerbill del iPhone para cronometrar desde el reloj."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iPhone 上的 Banho app 中购买解锁，即可用手表计时。"
+            "value": "在 iPhone 上的 Showerbill app 中购买解锁，即可用手表计时。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone の Banho でロックを解除すると、時計で計測できます。"
+            "value": "iPhone の Showerbill でロックを解除すると、時計で計測できます。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaufe die Freischaltung in der Banho-App auf dem iPhone, um mit der Uhr zu stoppen."
+            "value": "Kaufe die Freischaltung in der Showerbill-App auf dem iPhone, um mit der Uhr zu stoppen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Achetez le déverrouillage dans l’app Banho sur iPhone pour chronométrer depuis la montre."
+            "value": "Achetez le déverrouillage dans l’app Showerbill sur iPhone pour chronométrer depuis la montre."
           }
         }
       }
@@ -4136,43 +4136,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diga “Iniciar banho no Banho” ou “Parar banho no Banho”."
+            "value": "Diga “Iniciar banho no Showerbill” ou “Parar banho no Showerbill”."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Say “Start a shower in Banho” or “Stop the shower in Banho”."
+            "value": "Say “Start a shower in Showerbill” or “Stop the shower in Showerbill”."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Di “Iniciar una ducha en Banho” o “Detener la ducha en Banho”."
+            "value": "Di “Iniciar una ducha en Showerbill” o “Detener la ducha en Showerbill”."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "说“在 Banho 中开始洗澡”或“在 Banho 中停止洗澡”。"
+            "value": "说“在 Showerbill 中开始洗澡”或“在 Showerbill 中停止洗澡”。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「Banho でシャワーを開始」または「Banho でシャワーを停止」と言います。"
+            "value": "「Showerbill でシャワーを開始」または「Showerbill でシャワーを停止」と言います。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sag „Dusche starten in Banho“ oder „Dusche stoppen in Banho“."
+            "value": "Sag „Dusche starten in Showerbill“ oder „Dusche stoppen in Showerbill“."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dites « Démarrer une douche dans Banho » ou « Arrêter la douche dans Banho »."
+            "value": "Dites « Démarrer une douche dans Showerbill » ou « Arrêter la douche dans Showerbill »."
           }
         }
       }
@@ -5763,43 +5763,43 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Banho"
+            "value": "Showerbill"
           }
         }
       }

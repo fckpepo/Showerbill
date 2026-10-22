@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0] - 2026-10-22
+
+### Alterado
+
+- Renomeação do app para Showerbill.
+
+## [0.4.1] - 2026-10-22
+
+### Alterado
+
+- No Apple Watch, layout compacto sem rolagem, botão de encerrar inteiro e sem legenda de estimativa.
+
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [0.4.0] - 2026-10-21

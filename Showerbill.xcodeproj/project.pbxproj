@@ -1,0 +1,1098 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0838BEC8C37BB6627CC4B57E /* BillingCycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC578474A657283398CD9FAA /* BillingCycleTests.swift */; };
+		08A4EA2A2E5D2CBCCE4C6E43 /* ShowerbillWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 65F8CC427DD385845F4582B9 /* ShowerbillWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0CF141C9039C94FECE0AEE93 /* SettingsSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4BAAA280C00B459531E99B /* SettingsSnapshot.swift */; };
+		0E297A8267439657D7FDD039 /* ShowerbillWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 4DD534F441345255663E64E2 /* ShowerbillWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		100F187270BF55C62C97D561 /* ShowerbillApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2744F90F6A81753778E5548 /* ShowerbillApp.swift */; };
+		155AFF69D305A871F497FB51 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2E438295844A97BA5802C6 /* L10n.swift */; };
+		1C86242AC1728D96F154110C /* ShowerbillFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72E1BB8CB77127756889391 /* ShowerbillFormat.swift */; };
+		2539DC098CE00985D41B161C /* ShowerbillKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 98AB9CD7C9988945FC00E68F /* ShowerbillKit.framework */; };
+		26A136603ACB4911082D08D8 /* ShowerTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC9FBCE76261B5A2C4B2E631 /* ShowerTimerView.swift */; };
+		38FA4A025499356CB6D35CB5 /* ShowerIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2B7BEDC2DF76B243F63393 /* ShowerIntents.swift */; };
+		3DA90FA3169DA34A0DE059EA /* ShowerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88957E77A408C02D99DD00A5 /* ShowerActivityAttributes.swift */; };
+		4066A4CEB92D37FFEA2CC02B /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3A8F2B2E518462F439CCCB0B /* InfoPlist.xcstrings */; };
+		4194A169F436942E62B54BA8 /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38EEF69C66ED59DCB723AC13 /* PhoneSync.swift */; };
+		496C99C3E4EF69D8F05D2F2A /* ShowerbillKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 98AB9CD7C9988945FC00E68F /* ShowerbillKit.framework */; };
+		4B7509B25BE69EDEAE127967 /* ShowerbillKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 98AB9CD7C9988945FC00E68F /* ShowerbillKit.framework */; };
+		4E9C4DA41ABF87961AC058D4 /* ShowerbillKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 98AB9CD7C9988945FC00E68F /* ShowerbillKit.framework */; };
+		5423433E5C80ED5EA3ADEF32 /* EntitlementStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68EE9FA7FC099C92E30EE385 /* EntitlementStore.swift */; };
+		54C2F2BE121B544C97E90BDE /* CostCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6963C053AF99DD594CC113EA /* CostCalculatorTests.swift */; };
+		54FDAAFC0828681CED87AB9A /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3A8F2B2E518462F439CCCB0B /* InfoPlist.xcstrings */; };
+		592B345CD19E71BA478E74D2 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DF596141E8EFF4801B7378AD /* Localizable.xcstrings */; };
+		5E672788FA25BC5D68DB7D49 /* AchievementEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 851E115D2DF500A7D2FC52E4 /* AchievementEngine.swift */; };
+		769A59759C4BD4C5E0A6EE2A /* ShowerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01885578D08024FC1C9F9A55 /* ShowerController.swift */; };
+		783290CF0E16CA85BAE5DB37 /* StatsAchievementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B96DDE723D1E7849744D5A17 /* StatsAchievementTests.swift */; };
+		82D399DF75B40C2FEB5D84BB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22540C1A54A6E95231F48FB2 /* SettingsView.swift */; };
+		82E380D5898B5E3AE97A8EBF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DF596141E8EFF4801B7378AD /* Localizable.xcstrings */; };
+		99FE64305F7E44B51DE3F9BD /* SharedDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C56A9FAC85A077BF4348EB /* SharedDatabase.swift */; };
+		9E01FFFC09406670DA753F63 /* LiveShower.swift in Sources */ = {isa = PBXBuildFile; fileRef = 203F957E15EB353DAFC5E1BA /* LiveShower.swift */; };
+		9F7ADA45D758E89967A0D3B9 /* CycleWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61B09FAB607E906B131BAC63 /* CycleWidget.swift */; };
+		9FC426EBB3CD7BE25BBD8096 /* Records.swift in Sources */ = {isa = PBXBuildFile; fileRef = E605D04A474A3D8E9F940E8E /* Records.swift */; };
+		9FF8657413E964A087880CB7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D97D51FFF9949B5F2E9861C /* Assets.xcassets */; };
+		A021F03C7052002201DEDA53 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C63B0966151507E9950A20D /* AchievementsView.swift */; };
+		A6AF662DB061D265204A66D3 /* ShowerLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 360947B6B99AA78FEE824655 /* ShowerLiveActivityWidget.swift */; };
+		AA1A9077E27CE0A000140D88 /* ShowerbillWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0B021E8A1663982F95A490 /* ShowerbillWatchApp.swift */; };
+		B32AB243CBDC0A3913F645BA /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6526632C6EF3ACFB3BDCF0 /* RootTabView.swift */; };
+		B51C08125B95B5ACA284781E /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6BCD219E103632DBF312E1A /* PaywallView.swift */; };
+		B5CC4A6398EADD661B63294B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DF596141E8EFF4801B7378AD /* Localizable.xcstrings */; };
+		BB58447982D2DFE997111738 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 355A0A128669BA2E881F754F /* WatchSync.swift */; };
+		C2A2DBE641E96BB57384FCFC /* GlassChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB2B3BB0C3D2B247EF132C9 /* GlassChrome.swift */; };
+		C5C8EBD38EA4E96F947854C6 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3A8F2B2E518462F439CCCB0B /* InfoPlist.xcstrings */; };
+		CCFF273722D9642B096488D9 /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB37578E92D921821A56C856 /* AppShortcuts.swift */; };
+		D873609C3AF79140D7D88A96 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E9D477FB369590943CDCA902 /* Assets.xcassets */; };
+		D8764892A6B83A9DA0A7DF22 /* StatsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B839B8AA1BB315943D9CA9D3 /* StatsEngine.swift */; };
+		D90E6F4630254E97AD364E4B /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A63BC26627207805FE67642 /* StatsView.swift */; };
+		DB193BBFAAC3702A88C3CC63 /* SyncMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D210B36CEDCD9CE305D7CB07 /* SyncMergeTests.swift */; };
+		DCF33809B324A43E6349C31F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DF596141E8EFF4801B7378AD /* Localizable.xcstrings */; };
+		E1D635CAD773D4F6AF9BA94E /* CostCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00EE098898A21A2E8E5E5CD0 /* CostCalculator.swift */; };
+		E4F52DB2B4F3112711952BD4 /* SyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6EC63CDEE95F5D0E572C46C /* SyncModels.swift */; };
+		EB5CBCA23AA44276A5A50902 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93320B8B9C41424B6AE47011 /* AppGroup.swift */; };
+		EDC0E0A79B71C66B6F088261 /* BillingCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58574DBF1D7FB0A69ACEF6C0 /* BillingCycle.swift */; };
+		F4E534C41633D428F294959D /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0220261F656D03E574E10F3 /* WidgetSnapshot.swift */; };
+		F69B7843D6A09447B5F98AC1 /* ShowerbillWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8173FA89DAB6D0F1F704AF0D /* ShowerbillWidgetsBundle.swift */; };
+		F8B0CB14D53815EE1B5DB3E4 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9E87DF5C583F06F3A72D70 /* WatchRootView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		14464F2FE389D7DBBE920684 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AAC03B65B15BCB74DF24977 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1EB5F9D026B73A6F73EC219D;
+			remoteInfo = Showerbill;
+		};
+		22507D8601160EE093DEAEBB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AAC03B65B15BCB74DF24977 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B404F7EE82BAEFA9495534F7;
+			remoteInfo = ShowerbillWatch;
+		};
+		51507735ED850DB60D51D463 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AAC03B65B15BCB74DF24977 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0B8487024738F1226F3BCE1;
+			remoteInfo = ShowerbillKit;
+		};
+		53E5FF7D27AD98F46DA78D3D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AAC03B65B15BCB74DF24977 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AAB49724EBFAD0B9A6100ACC;
+			remoteInfo = ShowerbillWidgets;
+		};
+		C4281783EAE7EFBACC017F4D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AAC03B65B15BCB74DF24977 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0B8487024738F1226F3BCE1;
+			remoteInfo = ShowerbillKit;
+		};
+		EFA30DF824500B7B8B2ACF7E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AAC03B65B15BCB74DF24977 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0B8487024738F1226F3BCE1;
+			remoteInfo = ShowerbillKit;
+		};
+		FF40070CF9C0BA8482FE4D74 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AAC03B65B15BCB74DF24977 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0B8487024738F1226F3BCE1;
+			remoteInfo = ShowerbillKit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6BB4B73CF513F98534A91982 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0E297A8267439657D7FDD039 /* ShowerbillWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ECB4A8B6B497D437FAB494E3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				08A4EA2A2E5D2CBCCE4C6E43 /* ShowerbillWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00EE098898A21A2E8E5E5CD0 /* CostCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostCalculator.swift; sourceTree = "<group>"; };
+		01885578D08024FC1C9F9A55 /* ShowerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerController.swift; sourceTree = "<group>"; };
+		1BB265E961ADF39414DC5C22 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1C63B0966151507E9950A20D /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
+		203F957E15EB353DAFC5E1BA /* LiveShower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveShower.swift; sourceTree = "<group>"; };
+		22540C1A54A6E95231F48FB2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		261F6B90A859BA45C557B711 /* SPEC.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SPEC.md; sourceTree = "<group>"; };
+		2A63BC26627207805FE67642 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		2D6526632C6EF3ACFB3BDCF0 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		2D97D51FFF9949B5F2E9861C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		32C56A9FAC85A077BF4348EB /* SharedDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDatabase.swift; sourceTree = "<group>"; };
+		355A0A128669BA2E881F754F /* WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSync.swift; sourceTree = "<group>"; };
+		360947B6B99AA78FEE824655 /* ShowerLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerLiveActivityWidget.swift; sourceTree = "<group>"; };
+		38EEF69C66ED59DCB723AC13 /* PhoneSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
+		3A8F2B2E518462F439CCCB0B /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		3FB2B3BB0C3D2B247EF132C9 /* GlassChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassChrome.swift; sourceTree = "<group>"; };
+		4B0B021E8A1663982F95A490 /* ShowerbillWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerbillWatchApp.swift; sourceTree = "<group>"; };
+		4C49833F3B5B1BE475A7BFCC /* Showerbill.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Showerbill.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4DD534F441345255663E64E2 /* ShowerbillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShowerbillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		58574DBF1D7FB0A69ACEF6C0 /* BillingCycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingCycle.swift; sourceTree = "<group>"; };
+		61B09FAB607E906B131BAC63 /* CycleWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CycleWidget.swift; sourceTree = "<group>"; };
+		62C83E39C3D1E93D0A12D2C3 /* ShowerbillTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShowerbillTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		65F8CC427DD385845F4582B9 /* ShowerbillWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShowerbillWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		68EE9FA7FC099C92E30EE385 /* EntitlementStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementStore.swift; sourceTree = "<group>"; };
+		6963C053AF99DD594CC113EA /* CostCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostCalculatorTests.swift; sourceTree = "<group>"; };
+		8173FA89DAB6D0F1F704AF0D /* ShowerbillWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerbillWidgetsBundle.swift; sourceTree = "<group>"; };
+		851E115D2DF500A7D2FC52E4 /* AchievementEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementEngine.swift; sourceTree = "<group>"; };
+		88957E77A408C02D99DD00A5 /* ShowerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerActivityAttributes.swift; sourceTree = "<group>"; };
+		8F4BAAA280C00B459531E99B /* SettingsSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSnapshot.swift; sourceTree = "<group>"; };
+		93320B8B9C41424B6AE47011 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		98AB9CD7C9988945FC00E68F /* ShowerbillKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ShowerbillKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2E97E0178258DDD3CF95C19 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A5CA2DBA64C4612F9432402F /* Showerbill.storekit */ = {isa = PBXFileReference; path = Showerbill.storekit; sourceTree = "<group>"; };
+		AE2B7BEDC2DF76B243F63393 /* ShowerIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerIntents.swift; sourceTree = "<group>"; };
+		B72E1BB8CB77127756889391 /* ShowerbillFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerbillFormat.swift; sourceTree = "<group>"; };
+		B839B8AA1BB315943D9CA9D3 /* StatsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsEngine.swift; sourceTree = "<group>"; };
+		B96DDE723D1E7849744D5A17 /* StatsAchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsAchievementTests.swift; sourceTree = "<group>"; };
+		BB2E438295844A97BA5802C6 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		C6EC63CDEE95F5D0E572C46C /* SyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncModels.swift; sourceTree = "<group>"; };
+		CB9E87DF5C583F06F3A72D70 /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
+		D210B36CEDCD9CE305D7CB07 /* SyncMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMergeTests.swift; sourceTree = "<group>"; };
+		DC578474A657283398CD9FAA /* BillingCycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingCycleTests.swift; sourceTree = "<group>"; };
+		DC9FBCE76261B5A2C4B2E631 /* ShowerTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerTimerView.swift; sourceTree = "<group>"; };
+		DF596141E8EFF4801B7378AD /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		E0220261F656D03E574E10F3 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		E2744F90F6A81753778E5548 /* ShowerbillApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerbillApp.swift; sourceTree = "<group>"; };
+		E605D04A474A3D8E9F940E8E /* Records.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Records.swift; sourceTree = "<group>"; };
+		E6BCD219E103632DBF312E1A /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		E9D477FB369590943CDCA902 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FB37578E92D921821A56C856 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
+		FDFDE88346151F2E8945C2B8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		34671E681F39910CA761E9C9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E9C4DA41ABF87961AC058D4 /* ShowerbillKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A85F00104B1E4DFA6FBACD1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B7509B25BE69EDEAE127967 /* ShowerbillKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D5FF969D3D1650D085DEA3CA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				496C99C3E4EF69D8F05D2F2A /* ShowerbillKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F92443AA9219E21D4E5C8EBB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2539DC098CE00985D41B161C /* ShowerbillKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5D4A52E1D9701BF2F047E779 /* ShowerbillKit */ = {
+			isa = PBXGroup;
+			children = (
+				851E115D2DF500A7D2FC52E4 /* AchievementEngine.swift */,
+				93320B8B9C41424B6AE47011 /* AppGroup.swift */,
+				58574DBF1D7FB0A69ACEF6C0 /* BillingCycle.swift */,
+				00EE098898A21A2E8E5E5CD0 /* CostCalculator.swift */,
+				68EE9FA7FC099C92E30EE385 /* EntitlementStore.swift */,
+				3FB2B3BB0C3D2B247EF132C9 /* GlassChrome.swift */,
+				BB2E438295844A97BA5802C6 /* L10n.swift */,
+				E605D04A474A3D8E9F940E8E /* Records.swift */,
+				8F4BAAA280C00B459531E99B /* SettingsSnapshot.swift */,
+				32C56A9FAC85A077BF4348EB /* SharedDatabase.swift */,
+				88957E77A408C02D99DD00A5 /* ShowerActivityAttributes.swift */,
+				B72E1BB8CB77127756889391 /* ShowerbillFormat.swift */,
+				01885578D08024FC1C9F9A55 /* ShowerController.swift */,
+				AE2B7BEDC2DF76B243F63393 /* ShowerIntents.swift */,
+				B839B8AA1BB315943D9CA9D3 /* StatsEngine.swift */,
+				C6EC63CDEE95F5D0E572C46C /* SyncModels.swift */,
+				E0220261F656D03E574E10F3 /* WidgetSnapshot.swift */,
+			);
+			path = ShowerbillKit;
+			sourceTree = "<group>";
+		};
+		726F3079815660C15CDCF499 /* Showerbill */ = {
+			isa = PBXGroup;
+			children = (
+				1C63B0966151507E9950A20D /* AchievementsView.swift */,
+				FB37578E92D921821A56C856 /* AppShortcuts.swift */,
+				E9D477FB369590943CDCA902 /* Assets.xcassets */,
+				1BB265E961ADF39414DC5C22 /* Info.plist */,
+				203F957E15EB353DAFC5E1BA /* LiveShower.swift */,
+				E6BCD219E103632DBF312E1A /* PaywallView.swift */,
+				38EEF69C66ED59DCB723AC13 /* PhoneSync.swift */,
+				2D6526632C6EF3ACFB3BDCF0 /* RootTabView.swift */,
+				22540C1A54A6E95231F48FB2 /* SettingsView.swift */,
+				E2744F90F6A81753778E5548 /* ShowerbillApp.swift */,
+				DC9FBCE76261B5A2C4B2E631 /* ShowerTimerView.swift */,
+				2A63BC26627207805FE67642 /* StatsView.swift */,
+			);
+			path = Showerbill;
+			sourceTree = "<group>";
+		};
+		888717A4B6CCAC671C06F58F /* ShowerbillTests */ = {
+			isa = PBXGroup;
+			children = (
+				DC578474A657283398CD9FAA /* BillingCycleTests.swift */,
+				6963C053AF99DD594CC113EA /* CostCalculatorTests.swift */,
+				B96DDE723D1E7849744D5A17 /* StatsAchievementTests.swift */,
+				D210B36CEDCD9CE305D7CB07 /* SyncMergeTests.swift */,
+			);
+			path = ShowerbillTests;
+			sourceTree = "<group>";
+		};
+		AC403140031BFD14799DF2BE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4C49833F3B5B1BE475A7BFCC /* Showerbill.app */,
+				98AB9CD7C9988945FC00E68F /* ShowerbillKit.framework */,
+				62C83E39C3D1E93D0A12D2C3 /* ShowerbillTests.xctest */,
+				4DD534F441345255663E64E2 /* ShowerbillWatch.app */,
+				65F8CC427DD385845F4582B9 /* ShowerbillWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B48DAFCAAD1716540F5092C7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3A8F2B2E518462F439CCCB0B /* InfoPlist.xcstrings */,
+				DF596141E8EFF4801B7378AD /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BD17FFEB164EEDDA10AE51E9 = {
+			isa = PBXGroup;
+			children = (
+				B48DAFCAAD1716540F5092C7 /* Resources */,
+				726F3079815660C15CDCF499 /* Showerbill */,
+				5D4A52E1D9701BF2F047E779 /* ShowerbillKit */,
+				888717A4B6CCAC671C06F58F /* ShowerbillTests */,
+				CC4E7B3ABA82B1A5CA1A3B4B /* ShowerbillWatch */,
+				D559C36039DFF704B078A140 /* ShowerbillWidgets */,
+				A5CA2DBA64C4612F9432402F /* Showerbill.storekit */,
+				261F6B90A859BA45C557B711 /* SPEC.md */,
+				AC403140031BFD14799DF2BE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CC4E7B3ABA82B1A5CA1A3B4B /* ShowerbillWatch */ = {
+			isa = PBXGroup;
+			children = (
+				2D97D51FFF9949B5F2E9861C /* Assets.xcassets */,
+				FDFDE88346151F2E8945C2B8 /* Info.plist */,
+				4B0B021E8A1663982F95A490 /* ShowerbillWatchApp.swift */,
+				CB9E87DF5C583F06F3A72D70 /* WatchRootView.swift */,
+				355A0A128669BA2E881F754F /* WatchSync.swift */,
+			);
+			path = ShowerbillWatch;
+			sourceTree = "<group>";
+		};
+		D559C36039DFF704B078A140 /* ShowerbillWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				61B09FAB607E906B131BAC63 /* CycleWidget.swift */,
+				A2E97E0178258DDD3CF95C19 /* Info.plist */,
+				8173FA89DAB6D0F1F704AF0D /* ShowerbillWidgetsBundle.swift */,
+				360947B6B99AA78FEE824655 /* ShowerLiveActivityWidget.swift */,
+			);
+			path = ShowerbillWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1EB5F9D026B73A6F73EC219D /* Showerbill */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1FE9D1E3CB6AC5D89A5D1B6C /* Build configuration list for PBXNativeTarget "Showerbill" */;
+			buildPhases = (
+				DB9F5D2D6CABB0E05C2274F7 /* Sources */,
+				D14829765908523BF13F19AE /* Resources */,
+				D5FF969D3D1650D085DEA3CA /* Frameworks */,
+				ECB4A8B6B497D437FAB494E3 /* Embed Foundation Extensions */,
+				6BB4B73CF513F98534A91982 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB33FDD0E2C4122C944BCBC2 /* PBXTargetDependency */,
+				DB68CD54305DDA2A89B2FE7C /* PBXTargetDependency */,
+				2DAE5B20B18496AFA9FA7F23 /* PBXTargetDependency */,
+			);
+			name = Showerbill;
+			packageProductDependencies = (
+			);
+			productName = Showerbill;
+			productReference = 4C49833F3B5B1BE475A7BFCC /* Showerbill.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AAB49724EBFAD0B9A6100ACC /* ShowerbillWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 02636C422101899ABEC4F966 /* Build configuration list for PBXNativeTarget "ShowerbillWidgets" */;
+			buildPhases = (
+				2C02AD895112939D4BE23ADE /* Sources */,
+				FF2DCF13CF93F37B3E18A9BF /* Resources */,
+				34671E681F39910CA761E9C9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7B2A4B039D43A86AEBD1393C /* PBXTargetDependency */,
+			);
+			name = ShowerbillWidgets;
+			packageProductDependencies = (
+			);
+			productName = ShowerbillWidgets;
+			productReference = 65F8CC427DD385845F4582B9 /* ShowerbillWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AFDF607261144049410398F2 /* ShowerbillTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AAFCCB24895F4DC852598E8 /* Build configuration list for PBXNativeTarget "ShowerbillTests" */;
+			buildPhases = (
+				DC94A73870104A925B225098 /* Sources */,
+				63B183B280A63E55FAE5B732 /* Resources */,
+				F92443AA9219E21D4E5C8EBB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				547E0C531B3FE3D731141FAA /* PBXTargetDependency */,
+				A2AF2BA22954D09AC8EC21E1 /* PBXTargetDependency */,
+			);
+			name = ShowerbillTests;
+			packageProductDependencies = (
+			);
+			productName = ShowerbillTests;
+			productReference = 62C83E39C3D1E93D0A12D2C3 /* ShowerbillTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B404F7EE82BAEFA9495534F7 /* ShowerbillWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03A2D654FD610D1D076A9818 /* Build configuration list for PBXNativeTarget "ShowerbillWatch" */;
+			buildPhases = (
+				CA1C6681A10235DDB71F9728 /* Sources */,
+				67EBF7535E201ABBA5DF25BF /* Resources */,
+				7A85F00104B1E4DFA6FBACD1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8A00F3409AB267B5615D8A4E /* PBXTargetDependency */,
+			);
+			name = ShowerbillWatch;
+			packageProductDependencies = (
+			);
+			productName = ShowerbillWatch;
+			productReference = 4DD534F441345255663E64E2 /* ShowerbillWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C0B8487024738F1226F3BCE1 /* ShowerbillKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 08B5525B057CBB5EC0BC7732 /* Build configuration list for PBXNativeTarget "ShowerbillKit" */;
+			buildPhases = (
+				74D4F04DC27FED65772975BA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShowerbillKit;
+			packageProductDependencies = (
+			);
+			productName = ShowerbillKit;
+			productReference = 98AB9CD7C9988945FC00E68F /* ShowerbillKit.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2AAC03B65B15BCB74DF24977 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1EB5F9D026B73A6F73EC219D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					AAB49724EBFAD0B9A6100ACC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					AFDF607261144049410398F2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					B404F7EE82BAEFA9495534F7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					C0B8487024738F1226F3BCE1 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = DFDF8A85CD595BBEB9F89D1C /* Build configuration list for PBXProject "Showerbill" */;
+			developmentRegion = "pt-BR";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"pt-BR",
+				en,
+				es,
+				"zh-Hans",
+				ja,
+				de,
+				fr,
+			);
+			mainGroup = BD17FFEB164EEDDA10AE51E9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AC403140031BFD14799DF2BE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C0B8487024738F1226F3BCE1 /* ShowerbillKit */,
+				1EB5F9D026B73A6F73EC219D /* Showerbill */,
+				B404F7EE82BAEFA9495534F7 /* ShowerbillWatch */,
+				AAB49724EBFAD0B9A6100ACC /* ShowerbillWidgets */,
+				AFDF607261144049410398F2 /* ShowerbillTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		63B183B280A63E55FAE5B732 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5CC4A6398EADD661B63294B /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67EBF7535E201ABBA5DF25BF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FF8657413E964A087880CB7 /* Assets.xcassets in Resources */,
+				54FDAAFC0828681CED87AB9A /* InfoPlist.xcstrings in Resources */,
+				DCF33809B324A43E6349C31F /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D14829765908523BF13F19AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D873609C3AF79140D7D88A96 /* Assets.xcassets in Resources */,
+				4066A4CEB92D37FFEA2CC02B /* InfoPlist.xcstrings in Resources */,
+				592B345CD19E71BA478E74D2 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF2DCF13CF93F37B3E18A9BF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C5C8EBD38EA4E96F947854C6 /* InfoPlist.xcstrings in Resources */,
+				82E380D5898B5E3AE97A8EBF /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2C02AD895112939D4BE23ADE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F7ADA45D758E89967A0D3B9 /* CycleWidget.swift in Sources */,
+				A6AF662DB061D265204A66D3 /* ShowerLiveActivityWidget.swift in Sources */,
+				F69B7843D6A09447B5F98AC1 /* ShowerbillWidgetsBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		74D4F04DC27FED65772975BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E672788FA25BC5D68DB7D49 /* AchievementEngine.swift in Sources */,
+				EB5CBCA23AA44276A5A50902 /* AppGroup.swift in Sources */,
+				EDC0E0A79B71C66B6F088261 /* BillingCycle.swift in Sources */,
+				E1D635CAD773D4F6AF9BA94E /* CostCalculator.swift in Sources */,
+				5423433E5C80ED5EA3ADEF32 /* EntitlementStore.swift in Sources */,
+				C2A2DBE641E96BB57384FCFC /* GlassChrome.swift in Sources */,
+				155AFF69D305A871F497FB51 /* L10n.swift in Sources */,
+				9FC426EBB3CD7BE25BBD8096 /* Records.swift in Sources */,
+				0CF141C9039C94FECE0AEE93 /* SettingsSnapshot.swift in Sources */,
+				99FE64305F7E44B51DE3F9BD /* SharedDatabase.swift in Sources */,
+				3DA90FA3169DA34A0DE059EA /* ShowerActivityAttributes.swift in Sources */,
+				769A59759C4BD4C5E0A6EE2A /* ShowerController.swift in Sources */,
+				38FA4A025499356CB6D35CB5 /* ShowerIntents.swift in Sources */,
+				1C86242AC1728D96F154110C /* ShowerbillFormat.swift in Sources */,
+				D8764892A6B83A9DA0A7DF22 /* StatsEngine.swift in Sources */,
+				E4F52DB2B4F3112711952BD4 /* SyncModels.swift in Sources */,
+				F4E534C41633D428F294959D /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA1C6681A10235DDB71F9728 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA1A9077E27CE0A000140D88 /* ShowerbillWatchApp.swift in Sources */,
+				F8B0CB14D53815EE1B5DB3E4 /* WatchRootView.swift in Sources */,
+				BB58447982D2DFE997111738 /* WatchSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB9F5D2D6CABB0E05C2274F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A021F03C7052002201DEDA53 /* AchievementsView.swift in Sources */,
+				CCFF273722D9642B096488D9 /* AppShortcuts.swift in Sources */,
+				9E01FFFC09406670DA753F63 /* LiveShower.swift in Sources */,
+				B51C08125B95B5ACA284781E /* PaywallView.swift in Sources */,
+				4194A169F436942E62B54BA8 /* PhoneSync.swift in Sources */,
+				B32AB243CBDC0A3913F645BA /* RootTabView.swift in Sources */,
+				82D399DF75B40C2FEB5D84BB /* SettingsView.swift in Sources */,
+				26A136603ACB4911082D08D8 /* ShowerTimerView.swift in Sources */,
+				100F187270BF55C62C97D561 /* ShowerbillApp.swift in Sources */,
+				D90E6F4630254E97AD364E4B /* StatsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC94A73870104A925B225098 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0838BEC8C37BB6627CC4B57E /* BillingCycleTests.swift in Sources */,
+				54C2F2BE121B544C97E90BDE /* CostCalculatorTests.swift in Sources */,
+				783290CF0E16CA85BAE5DB37 /* StatsAchievementTests.swift in Sources */,
+				DB193BBFAAC3702A88C3CC63 /* SyncMergeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2DAE5B20B18496AFA9FA7F23 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AAB49724EBFAD0B9A6100ACC /* ShowerbillWidgets */;
+			targetProxy = 53E5FF7D27AD98F46DA78D3D /* PBXContainerItemProxy */;
+		};
+		547E0C531B3FE3D731141FAA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1EB5F9D026B73A6F73EC219D /* Showerbill */;
+			targetProxy = 14464F2FE389D7DBBE920684 /* PBXContainerItemProxy */;
+		};
+		7B2A4B039D43A86AEBD1393C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0B8487024738F1226F3BCE1 /* ShowerbillKit */;
+			targetProxy = C4281783EAE7EFBACC017F4D /* PBXContainerItemProxy */;
+		};
+		8A00F3409AB267B5615D8A4E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0B8487024738F1226F3BCE1 /* ShowerbillKit */;
+			targetProxy = FF40070CF9C0BA8482FE4D74 /* PBXContainerItemProxy */;
+		};
+		A2AF2BA22954D09AC8EC21E1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0B8487024738F1226F3BCE1 /* ShowerbillKit */;
+			targetProxy = EFA30DF824500B7B8B2ACF7E /* PBXContainerItemProxy */;
+		};
+		AB33FDD0E2C4122C944BCBC2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0B8487024738F1226F3BCE1 /* ShowerbillKit */;
+			targetProxy = 51507735ED850DB60D51D463 /* PBXContainerItemProxy */;
+		};
+		DB68CD54305DDA2A89B2FE7C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B404F7EE82BAEFA9495534F7 /* ShowerbillWatch */;
+			targetProxy = 22507D8601160EE093DEAEBB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1AEF788E6C853360730B0BAB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShowerbillWidgets/ShowerbillWidgets.entitlements;
+				INFOPLIST_FILE = ShowerbillWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Showerbill;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.widgets;
+				PRODUCT_NAME = ShowerbillWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		24C7B8C77BD2056C385BDF8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Showerbill/Showerbill.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Showerbill/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Showerbill;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill;
+				PRODUCT_NAME = Showerbill;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		39ABEDBDB6D3A271376FC6E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AD_HOC_CODE_SIGNING_ALLOWED = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.5.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		467F6946613714D8BB94B42E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ShowerbillWatch/ShowerbillWatch.entitlements;
+				INFOPLIST_FILE = ShowerbillWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Showerbill;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.mietto.showerbill;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.watchkitapp;
+				PRODUCT_NAME = ShowerbillWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		562C48ABEAA6FABF517912F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShowerbillWidgets/ShowerbillWidgets.entitlements;
+				INFOPLIST_FILE = ShowerbillWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Showerbill;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.widgets;
+				PRODUCT_NAME = ShowerbillWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5C2CAE574358B3535539D9BD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = ShowerbillTests/ShowerbillTests.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Showerbill.app/Showerbill";
+			};
+			name = Debug;
+		};
+		85B2E33317E1DCAE6CAA7FF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Showerbill/Showerbill.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Showerbill/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Showerbill;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSupportsMultipleScenes = NO;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill;
+				PRODUCT_NAME = Showerbill;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8830C135B9C981B011FAF60E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ShowerbillWatch/ShowerbillWatch.entitlements;
+				INFOPLIST_FILE = ShowerbillWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Showerbill;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = io.mietto.showerbill;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.watchkitapp;
+				PRODUCT_NAME = ShowerbillWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		9091937916A09B677A7525B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AD_HOC_CODE_SIGNING_ALLOWED = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.5.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		9D1AA06482B4003818FA6D43 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_ENTITLEMENTS = ShowerbillTests/ShowerbillTests.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Showerbill.app/Showerbill";
+			};
+			name = Release;
+		};
+		D8360C9C79FE4460FEB87C0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShowerbillKit/ShowerbillKit.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.kit;
+				PRODUCT_MODULE_NAME = ShowerbillKit;
+				PRODUCT_NAME = ShowerbillKit;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator watchos watchsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,4";
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		D965EC5EE50311B3875C43D6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShowerbillKit/ShowerbillKit.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				PRODUCT_BUNDLE_IDENTIFIER = io.mietto.showerbill.kit;
+				PRODUCT_MODULE_NAME = ShowerbillKit;
+				PRODUCT_NAME = ShowerbillKit;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator watchos watchsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_INSTALL_OBJC_HEADER = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,4";
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		02636C422101899ABEC4F966 /* Build configuration list for PBXNativeTarget "ShowerbillWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				562C48ABEAA6FABF517912F6 /* Debug */,
+				1AEF788E6C853360730B0BAB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		03A2D654FD610D1D076A9818 /* Build configuration list for PBXNativeTarget "ShowerbillWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				467F6946613714D8BB94B42E /* Debug */,
+				8830C135B9C981B011FAF60E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		08B5525B057CBB5EC0BC7732 /* Build configuration list for PBXNativeTarget "ShowerbillKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D965EC5EE50311B3875C43D6 /* Debug */,
+				D8360C9C79FE4460FEB87C0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1FE9D1E3CB6AC5D89A5D1B6C /* Build configuration list for PBXNativeTarget "Showerbill" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24C7B8C77BD2056C385BDF8D /* Debug */,
+				85B2E33317E1DCAE6CAA7FF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5AAFCCB24895F4DC852598E8 /* Build configuration list for PBXNativeTarget "ShowerbillTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C2CAE574358B3535539D9BD /* Debug */,
+				9D1AA06482B4003818FA6D43 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DFDF8A85CD595BBEB9F89D1C /* Build configuration list for PBXProject "Showerbill" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39ABEDBDB6D3A271376FC6E5 /* Debug */,
+				9091937916A09B677A7525B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2AAC03B65B15BCB74DF24977 /* Project object */;
+}
