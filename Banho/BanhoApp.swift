@@ -25,7 +25,6 @@ struct BanhoApp: App {
             RootTabView()
                 .environment(controller)
                 .environment(entitlements)
-                .environment(\.locale, BanhoFormat.locale)
                 .task {
                     await entitlements.start()
                 }

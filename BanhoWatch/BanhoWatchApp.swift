@@ -25,7 +25,6 @@ struct BanhoWatchApp: App {
             WatchRootView()
                 .environment(controller)
                 .environment(entitlements)
-                .environment(\.locale, BanhoFormat.locale)
                 .task {
                     await entitlements.start()
                 }

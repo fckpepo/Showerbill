@@ -7,6 +7,12 @@ options:
   developmentLanguage: pt-BR
   knownRegions:
     - pt-BR
+    - en
+    - es
+    - zh-Hans
+    - ja
+    - de
+    - fr
   createIntermediateGroups: true
   groupSortPosition: top
   postGenCommand: /bin/sh Scripts/patch_watch_embed.sh
@@ -74,6 +80,7 @@ targets:
         excludes:
           - "**/*.entitlements"
       - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
     dependencies:
       - target: BanhoKit
         embed: false
@@ -119,6 +126,7 @@ targets:
         excludes:
           - "**/*.entitlements"
       - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
     dependencies:
       - target: BanhoKit
         embed: false
@@ -151,6 +159,7 @@ targets:
         excludes:
           - "**/*.entitlements"
       - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
     dependencies:
       - target: BanhoKit
         embed: false

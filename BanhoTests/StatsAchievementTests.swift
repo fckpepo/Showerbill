@@ -152,15 +152,55 @@ final class StatsAchievementTests: XCTestCase {
         XCTAssertEqual(buckets[2].cost, 4, accuracy: 0.001)
     }
 
-    func testPortugueseStrings() {
-        XCTAssertEqual(L10n.startShower, "Iniciar banho")
-        XCTAssertEqual(L10n.stopShower, "Encerrar banho")
-        XCTAssertEqual(L10n.estimate, "Estimativa aproximada")
-        XCTAssertEqual(L10n.unlockOnIPhone, "Desbloqueie no iPhone")
-        XCTAssertEqual(L10n.restore, "Restaurar compras")
-        XCTAssertEqual(L10n.faster(percent: 10), "10% mais rápido que a média do mês")
-        XCTAssertEqual(L10n.longest, "Banho mais longo do período")
-        XCTAssertEqual(L10n.showerCount(3), "3 banhos")
+    func testLocalizedCatalog() {
+        let pt = Locale(identifier: "pt-BR")
+        XCTAssertEqual(L10n.text("timer.start", fallback: "x", locale: pt), "Iniciar banho")
+        XCTAssertEqual(L10n.text("timer.stop", fallback: "x", locale: pt), "Encerrar banho")
+        XCTAssertEqual(L10n.text("timer.estimate", fallback: "x", locale: pt), "Estimativa aproximada")
+        XCTAssertEqual(L10n.text("pay.watch.title", fallback: "x", locale: pt), "Desbloqueie no iPhone")
+        XCTAssertEqual(L10n.text("pay.restore", fallback: "x", locale: pt), "Restaurar compras")
+        XCTAssertEqual(L10n.faster(percent: 10, locale: pt), "10% mais rápido que a média do mês")
+        XCTAssertEqual(L10n.text("rank.longest", fallback: "x", locale: pt), "Banho mais longo do período")
+        XCTAssertEqual(L10n.showerCount(1, locale: pt), "1 banho")
+        XCTAssertEqual(L10n.showerCount(3, locale: pt), "3 banhos")
+        XCTAssertEqual(L10n.dayCount(1, locale: pt), "1 dia")
+        XCTAssertEqual(L10n.dayCount(3, locale: pt), "3 dias")
+
+        let en = Locale(identifier: "en")
+        XCTAssertEqual(L10n.text("timer.start", fallback: "x", locale: en), "Start shower")
+        XCTAssertEqual(L10n.text("pay.watch.title", fallback: "x", locale: en), "Unlock on iPhone")
+        XCTAssertEqual(L10n.faster(percent: 10, locale: en), "10% faster than this month's average")
+        XCTAssertEqual(L10n.slower(percent: 10, locale: en), "10% longer than this month's average")
+        XCTAssertEqual(L10n.showerCount(1, locale: en), "1 shower")
+        XCTAssertEqual(L10n.showerCount(3, locale: en), "3 showers")
+        XCTAssertEqual(L10n.dayCount(2, locale: en), "2 days")
+        XCTAssertEqual(L10n.text("widget.description", fallback: "x", locale: en), "Cycle time and the shower in progress.")
+
+        let es = Locale(identifier: "es")
+        XCTAssertEqual(L10n.text("intent.start.detail", fallback: "x", locale: es), "Empieza a contar el tiempo de la ducha.")
+    }
+
+    func testLocaleAwareCurrencyAndUnits() {
+        let pt = Locale(identifier: "pt-BR")
+        let en = Locale(identifier: "en_US")
+        let ptMoney = BanhoFormat.currency(12.5, locale: pt)
+        let enMoney = BanhoFormat.currency(12.5, locale: en)
+        XCTAssertTrue(ptMoney.contains("12,50"))
+        XCTAssertTrue(ptMoney.contains("R$") || ptMoney.contains("BRL"))
+        XCTAssertTrue(enMoney.contains("12.50"))
+        XCTAssertTrue(enMoney.contains("R$") || enMoney.contains("BRL"))
+        XCTAssertNotEqual(ptMoney, enMoney)
+
+        let ptSpoken = BanhoFormat.spoken(90, locale: pt)
+        let enSpoken = BanhoFormat.spoken(90, locale: en)
+        XCTAssertFalse(ptSpoken.isEmpty)
+        XCTAssertFalse(enSpoken.isEmpty)
+        XCTAssertNotEqual(ptSpoken, enSpoken)
+
+        let watts = BanhoFormat.watts(5500, locale: pt)
+        XCTAssertTrue(watts.localizedCaseInsensitiveContains("w"))
+        let minute = BanhoFormat.unitSymbol(UnitDuration.minutes, locale: en)
+        XCTAssertFalse(minute.isEmpty)
     }
 
     private func unlocked(_ id: String, showers: [ShowerSummary], now: Date) -> Bool {

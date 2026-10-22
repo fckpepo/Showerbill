@@ -1,7 +1,6 @@
 import Foundation
 
 public enum L10n {
-    private static var locale: Locale { Locale(identifier: "pt_BR") }
 
     public static var appName: String { t("app.name", "Banho") }
     public static var startShower: String { t("timer.start", "Iniciar banho") }
@@ -28,7 +27,6 @@ public enum L10n {
     public static var emptyCycle: String { t("stats.empty", "Sem banhos neste ciclo") }
     public static var averagesNote: String { t("stats.averagesNote", "As médias usam só banhos encerrados.") }
     public static var currentCycle: String { t("stats.currentCycle", "Ciclo atual") }
-    public static var minutesUnit: String { t("stats.minutes", "min") }
     public static var ranking: String { t("ach.ranking", "Ranking do ciclo") }
     public static var currentStreak: String { t("ach.currentStreak", "Sequência atual") }
     public static var unlocked: String { t("ach.unlocked", "Desbloqueada") }
@@ -72,22 +70,22 @@ public enum L10n {
     public static var billingDay: String { t("set.billingDay", "Dia do fechamento") }
     public static var billingFooter: String { t("set.billingFooter", "O ciclo recomeça neste dia do mês. Se o mês não tiver esse dia, vale o último.") }
     public static var heatSection: String { t("set.heat", "Aquecimento") }
-    public static var wattsSummer: String { t("set.wattsSummer", "Potência no verão (W)") }
-    public static var wattsWarm: String { t("set.wattsWarm", "Potência morna (W)") }
-    public static var wattsWinter: String { t("set.wattsWinter", "Potência no inverno (W)") }
-    public static var priceKWh: String { t("set.kwh", "Preço da energia (R$/kWh)") }
+    public static var wattsSummer: String { withUnit("set.wattsSummer", "Potência no verão (%@)", BanhoFormat.unitSymbol(UnitPower.watts)) }
+    public static var wattsWarm: String { withUnit("set.wattsWarm", "Potência morna (%@)", BanhoFormat.unitSymbol(UnitPower.watts)) }
+    public static var wattsWinter: String { withUnit("set.wattsWinter", "Potência no inverno (%@)", BanhoFormat.unitSymbol(UnitPower.watts)) }
+    public static var priceKWh: String { withUnit("set.kwh", "Preço da energia (%@)", BanhoFormat.perKilowattHour) }
     public static var bottleSection: String { t("set.bottle", "Botijão") }
-    public static var bottlePrice: String { t("set.bottlePrice", "Preço do botijão (R$)") }
-    public static var bottleKg: String { t("set.bottleKg", "Peso do botijão (kg)") }
-    public static var kgPerHour: String { t("set.kgh", "Consumo do aquecedor (kg/h)") }
-    public static var pricePerKg: String { t("set.priceKg", "Preço por kg") }
+    public static var bottlePrice: String { withUnit("set.bottlePrice", "Preço do botijão (%@)", BanhoFormat.currencySymbol) }
+    public static var bottleKg: String { withUnit("set.bottleKg", "Peso do botijão (%@)", BanhoFormat.perKilogram) }
+    public static var kgPerHour: String { withUnit("set.kgh", "Consumo do aquecedor (%@)", BanhoFormat.massPerHour) }
+    public static var pricePerKg: String { withUnit("set.priceKg", "Preço por %@", BanhoFormat.perKilogram) }
     public static var pipedSection: String { t("set.piped", "Gás encanado") }
-    public static var gasPrice: String { t("set.gasPrice", "Preço do gás (R$/m³)") }
-    public static var gasRate: String { t("set.gasRate", "Consumo do aquecedor (m³/h)") }
+    public static var gasPrice: String { withUnit("set.gasPrice", "Preço do gás (%@)", BanhoFormat.perCubicMeter) }
+    public static var gasRate: String { withUnit("set.gasRate", "Consumo do aquecedor (%@)", BanhoFormat.volumePerHour) }
     public static var waterSection: String { t("set.water", "Água") }
     public static var includeWater: String { t("set.includeWater", "Incluir água na estimativa") }
-    public static var flow: String { t("set.flow", "Vazão (L/min)") }
-    public static var waterPrice: String { t("set.waterPrice", "Preço da água (R$/m³)") }
+    public static var flow: String { withUnit("set.flow", "Vazão (%@)", BanhoFormat.flow) }
+    public static var waterPrice: String { withUnit("set.waterPrice", "Preço da água (%@)", BanhoFormat.perCubicMeter) }
     public static var estimateFooter: String { t("set.footer", "Os valores vêm do rótulo do aquecedor e da sua conta. Estimativa aproximada. Não substitui a fatura.") }
     public static var unlockSection: String { t("set.unlock", "Desbloqueio") }
     public static var siriSection: String { t("set.siri", "Siri") }
@@ -102,23 +100,39 @@ public enum L10n {
     public static var stoppedDialog: String { t("intent.stopped", "Banho encerrado.") }
     public static var alreadyRunning: String { t("intent.already", "O banho já está em andamento.") }
     public static var nothingRunning: String { t("intent.idle", "Nenhum banho em andamento.") }
+    public static var startedDialogResource: LocalizedStringResource {
+        LocalizedStringResource("intent.started", defaultValue: "Banho iniciado.")
+    }
+    public static var stoppedDialogResource: LocalizedStringResource {
+        LocalizedStringResource("intent.stopped", defaultValue: "Banho encerrado.")
+    }
+    public static var alreadyRunningDialog: LocalizedStringResource {
+        LocalizedStringResource("intent.already", defaultValue: "O banho já está em andamento.")
+    }
+    public static var nothingRunningDialog: LocalizedStringResource {
+        LocalizedStringResource("intent.idle", defaultValue: "Nenhum banho em andamento.")
+    }
     public static var stopShortcut: String { t("intent.stopTitle", "Parar banho") }
     public static var noRanking: String { t("ach.noRanking", "Encerre mais de um banho neste ciclo para comparar.") }
 
-    public static func showerCount(_ count: Int) -> String {
-        String(format: t("fmt.count", "%d banhos"), count)
+    public static func showerCount(_ count: Int, locale: Locale = .current) -> String {
+        String(localized: "fmt.count \(count)", bundle: bundle(for: locale), locale: locale)
     }
 
-    public static func dayCount(_ count: Int) -> String {
-        String(format: t("fmt.days", "%d dias"), count)
+    public static func dayCount(_ count: Int, locale: Locale = .current) -> String {
+        String(localized: "fmt.days \(count)", bundle: bundle(for: locale), locale: locale)
     }
 
-    public static func faster(percent: Int) -> String {
-        String(format: t("rank.faster", "%d%% mais rápido que a média do mês"), percent)
+    public static func faster(percent: Int, locale: Locale = .current) -> String {
+        String(format: t("rank.faster", "%d%% mais rápido que a média do mês", locale: locale), locale: locale, percent)
     }
 
-    public static func slower(percent: Int) -> String {
-        String(format: t("rank.slower", "%d%% mais longo que a média do mês"), percent)
+    public static func slower(percent: Int, locale: Locale = .current) -> String {
+        String(format: t("rank.slower", "%d%% mais longo que a média do mês", locale: locale), locale: locale, percent)
+    }
+
+    public static func text(_ key: StaticString, fallback: String.LocalizationValue, locale: Locale) -> String {
+        t(key, fallback, locale: locale)
     }
 
     public static func presetTitle(_ preset: ElectricPreset) -> String {
@@ -165,7 +179,39 @@ public enum L10n {
         }
     }
 
-    private static func t(_ key: StaticString, _ fallback: String.LocalizationValue) -> String {
-        String(localized: key, defaultValue: fallback, bundle: .main, locale: locale)
+    private static func t(_ key: StaticString, _ fallback: String.LocalizationValue, locale: Locale = .current) -> String {
+        String(localized: key, defaultValue: fallback, bundle: bundle(for: locale), locale: locale)
+    }
+
+    /// `String(localized:locale:)` formats with the locale but still loads the
+    /// language preferred by the process. The matching `.lproj` selects the catalog.
+    private static func bundle(for locale: Locale) -> Bundle {
+        let available = Bundle.main.localizations
+        var names: [String] = []
+        let identifier = locale.identifier.replacingOccurrences(of: "_", with: "-")
+        names.append(identifier)
+        if let language = locale.language.languageCode?.identifier {
+            if let region = locale.region?.identifier {
+                names.append("\(language)-\(region)")
+            }
+            names.append(language)
+        }
+        for name in names where available.contains(name) {
+            if let path = Bundle.main.path(forResource: name, ofType: "lproj"),
+               let bundle = Bundle(path: path) {
+                return bundle
+            }
+        }
+        if let language = locale.language.languageCode?.identifier,
+           let match = available.first(where: { $0 == language || $0.hasPrefix("\(language)-") }),
+           let path = Bundle.main.path(forResource: match, ofType: "lproj"),
+           let bundle = Bundle(path: path) {
+            return bundle
+        }
+        return .main
+    }
+
+    private static func withUnit(_ key: StaticString, _ fallback: String.LocalizationValue, _ unit: String) -> String {
+        String(format: t(key, fallback), locale: .current, unit)
     }
 }

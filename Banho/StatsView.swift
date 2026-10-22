@@ -112,7 +112,7 @@ struct StatsView: View {
             )
             .foregroundStyle(Color.accentColor)
         }
-        .chartYAxisLabel(metric == .time ? L10n.minutesUnit : "R$")
+        .chartYAxisLabel(metric == .time ? BanhoFormat.unitSymbol(UnitDuration.minutes) : BanhoFormat.currencySymbol)
     }
 
     private func cycleRow(_ cycle: BillingCycle, summaries: [ShowerSummary], now: Date) -> some View {

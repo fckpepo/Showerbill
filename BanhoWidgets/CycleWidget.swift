@@ -122,8 +122,8 @@ struct CycleWidget: Widget {
         StaticConfiguration(kind: "io.mietto.banho.cycle", provider: CycleProvider()) { entry in
             CycleWidgetView(entry: entry)
         }
-        .configurationDisplayName("Banho")
-        .description("Tempo do ciclo e o banho em andamento.")
+        .configurationDisplayName(LocalizedStringResource("widget.name", defaultValue: "Banho"))
+        .description(LocalizedStringResource("widget.description", defaultValue: "Tempo do ciclo e o banho em andamento."))
         .supportedFamilies([
             .systemSmall,
             .systemMedium,

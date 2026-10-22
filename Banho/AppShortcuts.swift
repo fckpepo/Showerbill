@@ -12,7 +12,7 @@ struct BanhoShortcuts: AppShortcutsProvider {
                 "Começar o banho no \(.applicationName)",
                 "Ligar o banho no \(.applicationName)"
             ],
-            shortTitle: "Iniciar banho",
+            shortTitle: LocalizedStringResource("timer.start", defaultValue: "Iniciar banho"),
             systemImageName: "drop.fill"
         )
         AppShortcut(
@@ -22,7 +22,7 @@ struct BanhoShortcuts: AppShortcutsProvider {
                 "Encerrar o banho no \(.applicationName)",
                 "Terminar o banho no \(.applicationName)"
             ],
-            shortTitle: "Parar banho",
+            shortTitle: LocalizedStringResource("intent.stopTitle", defaultValue: "Parar banho"),
             systemImageName: "stop.fill"
         )
     }
