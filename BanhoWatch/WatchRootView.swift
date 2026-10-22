@@ -72,92 +72,188 @@ private struct WatchTimerView: View {
             calendar: .current
         )
         let stats = StatsEngine.stats(showers: summaries, cycle: cycle)
+        let average = ShowerPace.averageDuration(of: summaries)
+        let progress = average.flatMap { ShowerPace.progress(elapsed: elapsed, average: $0) }
 
-        return ScrollView {
-            VStack(spacing: 8) {
-                if let active {
-                    Text(BanhoFormat.clock(elapsed))
-                        .font(.system(size: 36, weight: .medium, design: .monospaced))
-                        .monospacedDigit()
-                        .minimumScaleFactor(0.5)
-                        .lineLimit(1)
-                        .accessibilityLabel(L10n.time)
-                        .accessibilityValue(BanhoFormat.spoken(elapsed))
-                    if let average = ShowerPace.averageDuration(of: summaries),
-                       let progress = ShowerPace.progress(elapsed: elapsed, average: average) {
-                        Capsule()
-                            .fill(Color.primary.opacity(0.15))
-                            .frame(height: 4)
-                            .overlay(alignment: .leading) {
-                                GeometryReader { proxy in
-                                    Capsule()
-                                        .fill(Color.accentColor)
-                                        .frame(width: proxy.size.width * CGFloat(progress))
-                                }
-                            }
-                            .clipShape(Capsule())
-                            .accessibilityLabel(L10n.averageCaption(BanhoFormat.shortMinutes(average)))
-                    }
-                    Text(BanhoFormat.currency(liveCost, currency: controller.settings.currency))
-                        .font(.headline)
-                        .monospacedDigit()
-                    Text(L10n.estimate)
-                        .font(.caption2)
-                    Text(L10n.presetTitle(active.preset))
-                        .font(.caption2)
-                } else {
-                    Image(systemName: "drop.fill")
-                        .font(.title3)
-                        .foregroundStyle(Color.accentColor)
-                    Text(L10n.idleTitle)
-                        .font(.headline)
-                        .multilineTextAlignment(.center)
-                }
-
-                Text("\(L10n.thisCycle) \(BanhoFormat.clock(stats.totalDuration))")
-                    .font(.caption2)
-                    .monospacedDigit()
-
-                if controller.settings.heat == .electric, active == nil {
-                    let preset = controller.settings.preset
-                    Button {
-                        showPresets = true
-                    } label: {
-                        Text(L10n.presetTitle(preset))
-                            .font(.headline)
-                            .foregroundStyle(.primary)
-                            .frame(maxWidth: .infinity, minHeight: 36)
-                            .padding(.vertical, 6)
-                            .padding(.horizontal, 4)
-                    }
-                    .banhoGlassButton()
-                    .accessibilityLabel(L10n.presetTitle(preset))
-                    .accessibilityHint(L10n.chooseTemperature)
-                    .accessibilityIdentifier("watch.preset")
-                }
-
-                Button {
-                    if active == nil {
-                        controller.start()
-                    } else {
-                        controller.stop()
-                    }
-                } label: {
-                    Label(
-                        active == nil ? L10n.startShower : L10n.stopShower,
-                        systemImage: active == nil ? "play.fill" : "stop.fill"
-                    )
-                }
-                .banhoGlassButton(prominent: true)
-                .tint(active == nil ? Color.accentColor : Color.red)
-
-                Text(L10n.settingsOnIPhone)
-                    .font(.caption2)
-            }
-            .padding(.horizontal, 4)
+        return ViewThatFits(in: .vertical) {
+            face(
+                compact: false,
+                active: active,
+                elapsed: elapsed,
+                liveCost: liveCost,
+                stats: stats,
+                progress: progress,
+                average: average
+            )
+            face(
+                compact: true,
+                active: active,
+                elapsed: elapsed,
+                liveCost: liveCost,
+                stats: stats,
+                progress: progress,
+                average: average
+            )
+        }
+        .safeAreaInset(edge: .bottom, spacing: 4) {
+            primaryButton(isRunning: active != nil)
+                .padding(.horizontal, 4)
         }
     }
 
+    /// Roomier stack first. `ViewThatFits` drops to `compact` on 40–42 mm and in long languages.
+    private func face(
+        compact: Bool,
+        active: ShowerRecord?,
+        elapsed: TimeInterval,
+        liveCost: Double,
+        stats: CycleStats,
+        progress: Double?,
+        average: TimeInterval?
+    ) -> some View {
+        VStack(spacing: compact ? 3 : 6) {
+            if let active {
+                runningBlock(
+                    active: active,
+                    elapsed: elapsed,
+                    liveCost: liveCost,
+                    progress: progress,
+                    average: average,
+                    compact: compact
+                )
+            } else {
+                idleBlock(compact: compact)
+            }
+
+            Text("\(L10n.thisCycle) \(BanhoFormat.clock(stats.totalDuration))")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+
+            if controller.settings.heat == .electric, active == nil {
+                presetButton(compact: compact)
+            }
+
+            if !compact {
+                Text(L10n.settingsOnIPhone)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+        }
+        .padding(.horizontal, 4)
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private func idleBlock(compact: Bool) -> some View {
+        if !compact {
+            Image(systemName: "drop.fill")
+                .font(.body)
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+        }
+        Text(L10n.idleTitle)
+            .font(compact ? .subheadline.weight(.semibold) : .headline)
+            .multilineTextAlignment(.center)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+    }
+
+    private func runningBlock(
+        active: ShowerRecord,
+        elapsed: TimeInterval,
+        liveCost: Double,
+        progress: Double?,
+        average: TimeInterval?,
+        compact: Bool
+    ) -> some View {
+        VStack(spacing: compact ? 2 : 4) {
+            Text(BanhoFormat.clock(elapsed))
+                .font(.system(size: compact ? 28 : 34, weight: .medium, design: .monospaced))
+                .monospacedDigit()
+                .minimumScaleFactor(0.4)
+                .lineLimit(1)
+                .accessibilityLabel(L10n.time)
+                .accessibilityValue(BanhoFormat.spoken(elapsed))
+            if let progress, let average {
+                WatchPaceBar(progress: progress)
+                    .accessibilityLabel(L10n.averageCaption(BanhoFormat.shortMinutes(average)))
+            }
+            Text(BanhoFormat.currency(liveCost, currency: controller.settings.currency))
+                .font(compact ? .subheadline.weight(.semibold) : .headline)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(L10n.presetTitle(active.preset))
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+    }
+
+    private func presetButton(compact: Bool) -> some View {
+        let preset = controller.settings.preset
+        return Button {
+            showPresets = true
+        } label: {
+            Text(L10n.presetTitle(preset))
+                .font(compact ? .subheadline.weight(.semibold) : .headline)
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, minHeight: compact ? 32 : 36)
+                .padding(.horizontal, 4)
+        }
+        .banhoGlassButton()
+        .controlSize(compact ? .small : .regular)
+        .accessibilityLabel(L10n.presetTitle(preset))
+        .accessibilityHint(L10n.chooseTemperature)
+        .accessibilityIdentifier("watch.preset")
+    }
+
+    private func primaryButton(isRunning: Bool) -> some View {
+        Button {
+            if isRunning {
+                controller.stop()
+            } else {
+                controller.start()
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: isRunning ? "stop.fill" : "play.fill")
+                    .accessibilityHidden(true)
+                Text(isRunning ? L10n.stopShower : L10n.startShower)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.45)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .banhoGlassButton(prominent: true)
+        .controlSize(.small)
+        .tint(isRunning ? Color.red : Color.accentColor)
+        .accessibilityIdentifier(isRunning ? "banho.stop" : "banho.start")
+    }
+}
+
+private struct WatchPaceBar: View {
+    var progress: Double
+
+    var body: some View {
+        Capsule()
+            .fill(Color.primary.opacity(0.15))
+            .frame(height: 4)
+            .overlay(alignment: .leading) {
+                Capsule()
+                    .fill(Color.accentColor)
+                    .scaleEffect(x: max(0.001, progress), y: 1, anchor: .leading)
+            }
+            .clipShape(Capsule())
+    }
 }
 
 private struct WatchPresetList: View {
