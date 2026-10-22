@@ -2,32 +2,39 @@ import SwiftUI
 import BanhoKit
 
 struct RootTabView: View {
+    @State private var tab: Int = {
+        #if DEBUG
+        let a = ProcessInfo.processInfo.arguments
+        if let i = a.firstIndex(of: "-tab"), i + 1 < a.count, let n = Int(a[i + 1]) { return n }
+        #endif
+        return 0
+    }()
     @Environment(EntitlementStore.self) private var entitlements
     @Environment(ShowerController.self) private var controller
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        TabView {
-            Tab(L10n.appName, systemImage: "drop.fill") {
+        TabView(selection: $tab) {
+            Tab(L10n.appName, systemImage: "drop.fill", value: 0) {
                 NavigationStack {
                     ShowerTimerView()
                 }
             }
-            Tab(L10n.stats, systemImage: "chart.bar.fill") {
+            Tab(L10n.stats, systemImage: "chart.bar.fill", value: 1) {
                 NavigationStack {
                     GatedScreen(intro: L10n.statsPitch) {
                         StatsView()
                     }
                 }
             }
-            Tab(L10n.achievements, systemImage: "trophy.fill") {
+            Tab(L10n.achievements, systemImage: "trophy.fill", value: 2) {
                 NavigationStack {
                     GatedScreen(intro: L10n.achievementsPitch) {
                         AchievementsView()
                     }
                 }
             }
-            Tab(L10n.settings, systemImage: "gearshape.fill") {
+            Tab(L10n.settings, systemImage: "gearshape.fill", value: 3) {
                 NavigationStack {
                     SettingsView()
                 }
