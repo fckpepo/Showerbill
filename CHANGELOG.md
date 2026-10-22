@@ -1,5 +1,13 @@
 # Changelog
 
+O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
+
+## [0.5.1] - 2026-10-22
+
+### Alterado
+
+- Novo ícone do Showerbill no iPhone e no Apple Watch, formato .icon do Xcode 26 com PNG de reserva para iOS 18.
+
 ## [0.5.0] - 2026-10-22
 
 ### Alterado
@@ -12,7 +20,6 @@
 
 - No Apple Watch, layout compacto sem rolagem, botão de encerrar inteiro e sem legenda de estimativa.
 
-O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [0.4.0] - 2026-10-21
 

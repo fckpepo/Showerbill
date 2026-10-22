@@ -20,7 +20,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.5.0"
+    MARKETING_VERSION: "0.5.1"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
@@ -79,6 +79,7 @@ targets:
       - path: Showerbill
         excludes:
           - "**/*.entitlements"
+      - path: Resources/Showerbill.icon
       - path: Resources/Localizable.xcstrings
       - path: Resources/InfoPlist.xcstrings
     dependencies:
@@ -98,7 +99,7 @@ targets:
         INFOPLIST_FILE: Showerbill/Info.plist
         CODE_SIGN_ENTITLEMENTS: Showerbill/Showerbill.entitlements
         TARGETED_DEVICE_FAMILY: "1"
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_APPICON_NAME: Showerbill
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
@@ -125,6 +126,7 @@ targets:
       - path: ShowerbillWatch
         excludes:
           - "**/*.entitlements"
+      - path: Resources/Showerbill.icon
       - path: Resources/Localizable.xcstrings
       - path: Resources/InfoPlist.xcstrings
     dependencies:
@@ -138,7 +140,7 @@ targets:
         INFOPLIST_FILE: ShowerbillWatch/Info.plist
         CODE_SIGN_ENTITLEMENTS: ShowerbillWatch/ShowerbillWatch.entitlements
         TARGETED_DEVICE_FAMILY: "4"
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_APPICON_NAME: Showerbill
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SKIP_INSTALL: YES
         WATCHOS_DEPLOYMENT_TARGET: "11.0"

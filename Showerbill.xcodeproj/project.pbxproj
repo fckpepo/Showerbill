@@ -41,6 +41,7 @@
 		A6AF662DB061D265204A66D3 /* ShowerLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 360947B6B99AA78FEE824655 /* ShowerLiveActivityWidget.swift */; };
 		AA1A9077E27CE0A000140D88 /* ShowerbillWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0B021E8A1663982F95A490 /* ShowerbillWatchApp.swift */; };
 		B32AB243CBDC0A3913F645BA /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6526632C6EF3ACFB3BDCF0 /* RootTabView.swift */; };
+		B3EA266F5FAACFFE4E815903 /* Showerbill.icon in Resources */ = {isa = PBXBuildFile; fileRef = D7B5C097333F6BA9AA264B15 /* Showerbill.icon */; };
 		B51C08125B95B5ACA284781E /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6BCD219E103632DBF312E1A /* PaywallView.swift */; };
 		B5CC4A6398EADD661B63294B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DF596141E8EFF4801B7378AD /* Localizable.xcstrings */; };
 		BB58447982D2DFE997111738 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 355A0A128669BA2E881F754F /* WatchSync.swift */; };
@@ -56,6 +57,7 @@
 		E4F52DB2B4F3112711952BD4 /* SyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6EC63CDEE95F5D0E572C46C /* SyncModels.swift */; };
 		EB5CBCA23AA44276A5A50902 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93320B8B9C41424B6AE47011 /* AppGroup.swift */; };
 		EDC0E0A79B71C66B6F088261 /* BillingCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58574DBF1D7FB0A69ACEF6C0 /* BillingCycle.swift */; };
+		F4C835662F779CAD3B656F48 /* Showerbill.icon in Resources */ = {isa = PBXBuildFile; fileRef = D7B5C097333F6BA9AA264B15 /* Showerbill.icon */; };
 		F4E534C41633D428F294959D /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0220261F656D03E574E10F3 /* WidgetSnapshot.swift */; };
 		F69B7843D6A09447B5F98AC1 /* ShowerbillWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8173FA89DAB6D0F1F704AF0D /* ShowerbillWidgetsBundle.swift */; };
 		F8B0CB14D53815EE1B5DB3E4 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9E87DF5C583F06F3A72D70 /* WatchRootView.swift */; };
@@ -180,6 +182,7 @@
 		C6EC63CDEE95F5D0E572C46C /* SyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncModels.swift; sourceTree = "<group>"; };
 		CB9E87DF5C583F06F3A72D70 /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
 		D210B36CEDCD9CE305D7CB07 /* SyncMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMergeTests.swift; sourceTree = "<group>"; };
+		D7B5C097333F6BA9AA264B15 /* Showerbill.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Showerbill.icon; sourceTree = "<group>"; };
 		DC578474A657283398CD9FAA /* BillingCycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingCycleTests.swift; sourceTree = "<group>"; };
 		DC9FBCE76261B5A2C4B2E631 /* ShowerTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowerTimerView.swift; sourceTree = "<group>"; };
 		DF596141E8EFF4801B7378AD /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -299,6 +302,7 @@
 			children = (
 				3A8F2B2E518462F439CCCB0B /* InfoPlist.xcstrings */,
 				DF596141E8EFF4801B7378AD /* Localizable.xcstrings */,
+				D7B5C097333F6BA9AA264B15 /* Showerbill.icon */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -522,6 +526,7 @@
 				9FF8657413E964A087880CB7 /* Assets.xcassets in Resources */,
 				54FDAAFC0828681CED87AB9A /* InfoPlist.xcstrings in Resources */,
 				DCF33809B324A43E6349C31F /* Localizable.xcstrings in Resources */,
+				F4C835662F779CAD3B656F48 /* Showerbill.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -532,6 +537,7 @@
 				D873609C3AF79140D7D88A96 /* Assets.xcassets in Resources */,
 				4066A4CEB92D37FFEA2CC02B /* InfoPlist.xcstrings in Resources */,
 				592B345CD19E71BA478E74D2 /* Localizable.xcstrings in Resources */,
+				B3EA266F5FAACFFE4E815903 /* Showerbill.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -679,7 +685,7 @@
 		24C7B8C77BD2056C385BDF8D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Showerbill;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Showerbill/Showerbill.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -766,7 +772,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.5.0;
+				MARKETING_VERSION = 0.5.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -783,7 +789,7 @@
 		467F6946613714D8BB94B42E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Showerbill;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ShowerbillWatch/ShowerbillWatch.entitlements;
 				INFOPLIST_FILE = ShowerbillWatch/Info.plist;
@@ -835,7 +841,7 @@
 		85B2E33317E1DCAE6CAA7FF2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Showerbill;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Showerbill/Showerbill.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -863,7 +869,7 @@
 		8830C135B9C981B011FAF60E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Showerbill;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ShowerbillWatch/ShowerbillWatch.entitlements;
 				INFOPLIST_FILE = ShowerbillWatch/Info.plist;
@@ -934,7 +940,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 0.5.0;
+				MARKETING_VERSION = 0.5.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
