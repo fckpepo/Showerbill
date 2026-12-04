@@ -68,3 +68,7 @@ Para instalar num aparelho com assinatura ad hoc:
 5. O Watch vai embutido em `PlugIns` do app de iPhone.
 
 Sem assinatura (`CODE_SIGNING_ALLOWED=NO`), o simulador às vezes não entrega a pasta do App Group. Nesse caso o app avisa e usa um armazenamento só em memória. O widget deixa de ver os dados até a assinatura liberar o grupo.
+
+## Licença
+
+Licenciado sob a GNU AGPL-3.0 — veja LICENSE.
